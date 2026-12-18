@@ -316,6 +316,7 @@ async function load(){
  let j=null,aj=[];
  try{j=await fetch(CFG.data,{cache:'no-cache'}).then(r=>r.ok?r.json():null)}catch(e){}
  try{aj=await fetch('ajouts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[])}catch(e){}
+ try{const ac=await fetch('https://app.metropoleintheair.com/data/ajouts/'+CFG.key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]);if(Array.isArray(ac)){aj=(Array.isArray(aj)?aj:[]).concat(ac)}}catch(e){}
  if(j){DATA={ev:j.events,pl:j.places,st:j.st||{},gen:j.generated};EVS=j.events.map(r=>norm(r,j.places))}
  (Array.isArray(aj)?aj:[]).forEach(a=>{if(!a||!a.d||!a.t)return;EVS.push({d:a.d,h:a.h||'',t:a.t,place:a.lieu||'',addr:'',com:a.commune||CFG.commune,key:a.key||CFG.key,lat:a.lat,lng:a.lng,price:a.prix||'',free:/gratuit/i.test(a.prix||''),kids:!!a.enfants,type:a.type||'spec',end:a.fin||'',src:a.source||'Proposé par un organisateur',desc:a.desc||'',dist:typeof a.lat==='number'?km(HOME,[a.lat,a.lng]):0,st:null})});
  if(DATA.gen){const g=new Date(DATA.gen);$('maj').textContent=({fr:'Mis à jour le ',en:'Updated ',nl:'Bijgewerkt op '}[L])+g.toLocaleDateString({fr:'fr-FR',en:'en-GB',nl:'nl-BE'}[L])+({fr:' à ',en:' at ',nl:' om '}[L])+g.toLocaleTimeString({fr:'fr-FR',en:'en-GB',nl:'nl-BE'}[L],{hour:'2-digit',minute:'2-digit'})+'.'}
