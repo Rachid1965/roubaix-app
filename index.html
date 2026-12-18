@@ -92,6 +92,7 @@ footer a{color:var(--ink)}
 .chips button.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
 .sub{font-size:13px;font-weight:600;text-align:center;margin:16px 0 8px;color:var(--ink)}
 .rass{font-size:12px;color:var(--gold);opacity:.95;margin-top:8px;line-height:1.4}
+.langs{display:flex;justify-content:center;gap:6px;margin:-6px 0 12px}.langs button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:14px;padding:3px 10px;font:600 12px Inter,sans-serif;cursor:pointer}.langs button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:60;display:none}
 </style>
 </head>
@@ -101,7 +102,7 @@ footer a{color:var(--ink)}
  <div class="brand"><div class="t">Roubaix<b>InTheAir</b></div><span class="lh2"><i></i><svg class="bl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" aria-hidden="true"> <defs><clipPath id="shh"><path d="M6 6H94V62C94 92 72 108 50 116C28 108 6 92 6 62Z"/></clipPath></defs> <g clip-path="url(#shh)">  <rect x="0" y="0" width="50" height="120" fill="#fff"/>  <g fill="#14141a">   <path d="M15 46l3 9-3-2-3 2z"/><path d="M35 46l3 9-3-2-3 2z"/><path d="M25 62l3 9-3-2-3 2z"/><path d="M15 78l3 9-3-2-3 2z"/><path d="M35 78l3 9-3-2-3 2z"/><path d="M25 94l3 9-3-2-3 2z"/>   <circle cx="15" cy="44" r="1.6"/><circle cx="35" cy="44" r="1.6"/><circle cx="25" cy="60" r="1.6"/><circle cx="15" cy="76" r="1.6"/><circle cx="35" cy="76" r="1.6"/><circle cx="25" cy="92" r="1.6"/>  </g>  <rect x="0" y="0" width="50" height="34" fill="#c0262d"/>  <rect x="50" y="0" width="50" height="120" fill="#f2c230"/>  <path d="M57 13 L60 10 L63 13 L66 10 L69 13 L72 10 L75 13 L78 10 L81 13 L84 10 L87 13 L87 64 C87 84 74 96 57 104 L57 13Z" fill="#1f4aa8"/>  <g fill="#e9edf5"><rect x="60" y="20" width="5" height="18" rx="1"/><rect x="58.5" y="18" width="8" height="3" rx="1"/><rect x="58.5" y="37" width="8" height="3" rx="1"/>   <rect x="80" y="20" width="5" height="18" rx="1"/><rect x="78.5" y="18" width="8" height="3" rx="1"/><rect x="78.5" y="37" width="8" height="3" rx="1"/></g>  <path d="M72.5 21l2.4 7.2h7.5l-6.1 4.4 2.3 7.2-6.1-4.4-6.1 4.4 2.3-7.2-6.1-4.4h7.5z" fill="#f2c230"/>  <rect x="61" y="50" width="23" height="12" fill="#f2c230"/><rect x="63" y="52" width="19" height="8" fill="#14141a"/>  <path d="M66 52v8M69.5 52v8M73 52v8M76.5 52v8M80 52v8" stroke="#f2c230" stroke-width=".8"/>  <path d="M60 76 Q72.5 69 85 76 Q72.5 83 60 76Z" fill="#f2c230"/><path d="M66 76h13" stroke="#1f4aa8" stroke-width="1.6"/> </g> <path d="M6 6H94V62C94 92 72 108 50 116C28 108 6 92 6 62Z" fill="none" stroke="#14244f" stroke-width="3" stroke-linejoin="round"/></svg><i></i></span><div class="s">Les sorties de Roubaix et des environs</div></div>
  <button id="btnProf" type="button">Mes envies</button>
 </header>
-<div class="hero"><div class="hallw" id="hallw"></div>
+<div class="hero"><div class="hallw" id="hallw"></div><div class="langs"><button type="button" data-l="fr">🇫🇷 FR</button><button type="button" data-l="en">🇬🇧 EN</button><button type="button" data-l="nl">🇳🇱 NL</button></div>
  <h1>Dites-nous ce que vous <em>aimez</em>,<br>on vous dit où, quand et comment y aller.</h1>
  <p>Spectacles, expos, ateliers, fêtes, sorties en famille… à Roubaix et tout près.</p>
  <div class="prof" id="profTags"></div>
@@ -156,42 +157,112 @@ footer a{color:var(--ink)}
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
 <script>
+if(!CFG.de)CFG.de=(/^[AEIOUÉÈYŒaeiouéèœ]/.test(CFG.commune)?"d'":'de ')+CFG.commune;if(!CFG.a)CFG.a='à '+CFG.commune;
 const HOME=CFG.home, NEAR_KM=CFG.near, TYPES={spec:'Spectacle',atel:'Atelier',expo:'Exposition',fete:'Fête',sport:'Sport',cine:'Cinéma'};
 const ENV=[['spec','🎭 Spectacles & concerts'],['expo','🖼️ Expos'],['atel','✂️ Ateliers'],['fete','🎉 Fêtes & marchés'],['cine','🎬 Cinéma'],['sport','⚽ Sport']];
 const WHO=[['fam','👨‍👩‍👧 En famille'],['adu','🧑‍🤝‍🧑 Entre adultes']], BUD=[['all','Tous les prix'],['free','Gratuit seulement']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('rbx_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rbx_'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- Langues FR / EN / NL ----------
+const LANGS=['fr','en','nl'];
+let L=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q}catch(e){}
+ const st=store.get('lang',null);if(LANGS.includes(st))return st;const n=(navigator.language||'fr').slice(0,2).toLowerCase();return LANGS.includes(n)?n:'fr'})();
+function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
+ "Mes envies":["My interests","Mijn interesses"],
+ ["Les sorties "+de+" et des environs"]:["What's on in "+c+" and nearby","Uitgaan in "+c+" en omgeving"],
+ "Dites-nous ce que vous":["Tell us what you","Vertel ons wat u"],"aimez":["love","graag doet"],
+ "on vous dit où, quand et comment y aller.":["we'll tell you where, when and how to get there.","wij zeggen u waar, wanneer en hoe u er komt."],
+ ["Spectacles, expos, ateliers, fêtes, sorties en famille… "+a+" et tout près."]:["Shows, exhibitions, workshops, fairs, family outings… in "+c+" and close by.","Voorstellingen, tentoonstellingen, workshops, feesten, uitjes met het gezin… in "+c+" en vlakbij."],
+ "📲 Installer l'appli sur mon téléphone":["📲 Install the app on my phone","📲 De app op mijn telefoon installeren"],
+ "Installer l'appli sur mon téléphone":["Install the app on my phone","De app op mijn telefoon installeren"],
+ "Gratuit · sans inscription · sans publicité · aucune autorisation demandée · se supprime d'un geste":["Free · no sign-up · no ads · no permissions needed · remove it in one tap","Gratis · zonder registratie · zonder reclame · geen toestemmingen nodig · met één tik verwijderd"],
+ "Pour vous":["For you","Voor u"],
+ ["Selon vos envies, "+a+" d'abord, puis à moins de 20 minutes."]:["Based on your interests: "+c+" first, then less than 20 minutes away.","Volgens uw interesses: eerst "+c+", dan op minder dan 20 minuten."],
+ ["Selon vos envies, "+a+" d'abord, puis à quelques stations de métro."]:["Based on your interests: "+c+" first, then a few metro stops away.","Volgens uw interesses: eerst "+c+", dan een paar metrohaltes verder."],
+ ["Agenda "+de+", jour par jour"]:[c+" events, day by day","Agenda van "+c+", dag per dag"],
+ "Expositions en cours":["Current exhibitions","Lopende tentoonstellingen"],
+ ["Pas loin "+de]:["Near "+c,"Vlak bij "+c],
+ "Les temps forts des 10 prochains jours dans la métropole, du plus proche au plus loin.":["Highlights of the next 10 days in the metropolitan area, nearest first.","Hoogtepunten van de komende 10 dagen in de metropool, de dichtstbijzijnde eerst."],
+ "Proposer un événement":["Suggest an event","Een evenement voorstellen"],"gratuit":["free","gratis"],
+ "Association, commerçant, école, habitant : votre rendez-vous a sa place ici. Il est publié gratuitement, après vérification.":["Club, shop, school or resident: your event belongs here. It is published for free, after a check.","Vereniging, winkelier, school of bewoner: uw evenement hoort hier. Het wordt gratis gepubliceerd, na controle."],
+ "Nom de l'événement *":["Event name *","Naam van het evenement *"],"Date *":["Date *","Datum *"],"Heure":["Time","Uur"],
+ "Date de fin (si plusieurs jours)":["End date (if several days)","Einddatum (bij meerdere dagen)"],"Lieu et adresse *":["Venue and address *","Plaats en adres *"],
+ "Type":["Type","Soort"],"Spectacle, concert":["Show, concert","Voorstelling, concert"],"Fête, marché, brocante":["Fair, market, flea market","Feest, markt, rommelmarkt"],
+ "Atelier, conférence":["Workshop, talk","Workshop, lezing"],"Exposition":["Exhibition","Tentoonstelling"],"Sport":["Sport","Sport"],"Cinéma":["Cinema","Film"],
+ "Prix":["Price","Prijs"],"Adapté aux enfants":["Suitable for children","Geschikt voor kinderen"],"Description":["Description","Beschrijving"],
+ "Organisateur et contact *":["Organiser and contact *","Organisator en contact *"],"Envoyer ma proposition":["Send my suggestion","Mijn voorstel versturen"],
+ "Votre messagerie s'ouvre avec la proposition déjà rédigée : il ne reste qu'à l'envoyer. Nous la publions après vérification, en général sous 48 heures. Vous pouvez aussi écrire directement à":["Your email app opens with the suggestion already written: just send it. We publish it after a check, usually within 48 hours. You can also write directly to","Uw e-mailprogramma opent met het voorstel al ingevuld: u hoeft het alleen te versturen. Wij publiceren het na controle, meestal binnen 48 uur. U kunt ook rechtstreeks schrijven naar"],
+ "Ex. : Loto de l'école, concert de l'harmonie…":["E.g. school bingo, brass band concert…","Bv. schoolbingo, concert van de fanfare…"],
+ ["Ex. : Salle des fêtes, rue …, "+c]:["E.g. community hall, street …, "+c,"Bv. feestzaal, straat …, "+c],["Ex. : salle, rue …, "+c]:["E.g. hall, street …, "+c,"Bv. zaal, straat …, "+c],
+ "Ex. : gratuit, 5 €, 3 € pour les enfants":["E.g. free, €5, €3 for children","Bv. gratis, € 5, € 3 voor kinderen"],
+ "Quelques lignes pour donner envie : programme, réservation, contact…":["A few lines to make people want to come: programme, booking, contact…","Een paar regels om zin te geven: programma, reservering, contact…"],
+ "Nom, e-mail ou téléphone (pour vérifier, non publié)":["Name, email or phone (for checking, not published)","Naam, e-mail of telefoon (ter controle, niet gepubliceerd)"],
+ "· une appli de la famille":["· an app from the","· een app van de"],
+ "Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et propositions des habitants. Vérifiez les horaires avant de vous déplacer.":["Data: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda and residents' suggestions. Check opening times before you go.","Gegevens: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda en voorstellen van bewoners. Controleer de tijden voor u vertrekt."],
+ "Qu'est-ce qui vous fait":["What makes you","Waarvoor gaat u graag"],"sortir":["go out","uit"],
+ "Choisissez vos envies : votre sélection « Pour vous » s'adapte. Vous pourrez changer à tout moment.":["Pick your interests: your “For you” selection adapts. You can change them at any time.","Kies uw interesses: uw selectie „Voor u” past zich aan. U kunt ze altijd wijzigen."],
+ "Avec qui ?":["Who with?","Met wie?"],"Budget":["Budget","Budget"],"C'est parti !":["Let's go!","Daar gaan we!"],
+ "Installer":["Install","Installeren"],"iPhone (Safari)":["iPhone (Safari)","iPhone (Safari)"],"Android (Chrome)":["Android (Chrome)","Android (Chrome)"],
+ ": touchez le bouton Partager, puis « Sur l'écran d'accueil ».":[": tap the Share button, then “Add to Home Screen”.",": tik op Delen en dan „Zet op beginscherm”."],
+ ": menu ⋮, puis « Ajouter à l'écran d'accueil », puis choisissez":[": menu ⋮, then “Add to Home screen”, then choose",": menu ⋮, dan „Toevoegen aan startscherm”, kies dan"],
+ "« Installer »":["“Install”","„Installeren”"],"(et non « Créer un raccourci »).":["(not “Create shortcut”).","(niet „Snelkoppeling maken”)."],"Compris":["Got it","Begrepen"],
+ "Photo :":["Photo:","Foto:"],"Photo de l'hôtel de ville : Velvet,":["Town hall photo: Velvet,","Foto van het stadhuis: Velvet,"],", licence":[", licence",", licentie"],
+ "(couleurs modifiées). Écusson : dessin d'après les armoiries de la commune.":["(colours modified). Coat of arms: drawing based on the town's heraldry.","(kleuren aangepast). Wapen: tekening naar het wapen van de gemeente."],
+ "Spectacle":["Show","Voorstelling"],"Atelier":["Workshop","Workshop"],"Fête":["Fair","Feest"],"Sortie":["Outing","Uitje"],
+ "🎭 Spectacles & concerts":["🎭 Shows & concerts","🎭 Voorstellingen & concerten"],"🖼️ Expos":["🖼️ Exhibitions","🖼️ Tentoonstellingen"],"✂️ Ateliers":["✂️ Workshops","✂️ Workshops"],
+ "🎉 Fêtes & marchés":["🎉 Fairs & markets","🎉 Feesten & markten"],"🎬 Cinéma":["🎬 Cinema","🎬 Film"],"⚽ Sport":["⚽ Sport","⚽ Sport"],
+ "👨‍👩‍👧 En famille":["👨‍👩‍👧 With family","👨‍👩‍👧 Met het gezin"],"🧑‍🤝‍🧑 Entre adultes":["🧑‍🤝‍🧑 Adults only","🧑‍🤝‍🧑 Met volwassenen"],"Tous les prix":["Any price","Alle prijzen"],"Gratuit seulement":["Free only","Alleen gratis"],
+ "Spectacles & concerts":["Shows & concerts","Voorstellingen & concerten"],"Fêtes & marchés":["Fairs & markets","Feesten & markten"],"Ateliers":["Workshops","Workshops"],"Expositions":["Exhibitions","Tentoonstellingen"],
+ "Toutes les sorties":["All outings","Alle uitjes"],"En famille":["With family","Met het gezin"],"Gratuit":["Free","Gratis"],"Enfants":["Children","Kinderen"],
+ "🧭 Y aller":["🧭 Get there","🧭 Erheen"],"📅 Ajouter à mon agenda":["📅 Add to my calendar","📅 Aan mijn agenda toevoegen"],"Source : ":["Source: ","Bron: "],
+ "Sur inscription":["Registration required","Inschrijving vereist"],"entrée libre":["free entry","vrije toegang"],"Proposé par un organisateur":["Suggested by an organiser","Voorgesteld door een organisator"],
+ "Votre messagerie s'ouvre : il ne reste qu'à envoyer.":["Your email app opens: just send it.","Uw e-mailprogramma opent: alleen nog versturen."]
+};return d}
+let DICT=mkDict();
+const T=s=>{if(L==='fr'||s==null)return s;const v=DICT[s]||DICT[String(s).trim()];return v?v[L==='en'?0:1]:s};
+const WD={fr:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],nl:['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag']};
+const MO={fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December'],nl:['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december']};
+function trStatic(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});let n;
+ while(n=w.nextNode()){if(n.__fr===undefined)n.__fr=n.nodeValue;const o=n.__fr,t=o.trim();if(!t)continue;n.nodeValue=o.replace(t,T(t))}
+ document.querySelectorAll('[placeholder]').forEach(e=>{if(e.__frp===undefined)e.__frp=e.getAttribute('placeholder');e.setAttribute('placeholder',T(e.__frp))});
+ document.querySelectorAll('option').forEach(o=>{if(o.__fr===undefined)o.__fr=o.textContent;o.textContent=T(o.__fr)});
+ document.documentElement.lang=L;document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))}
+function setLang(l){L=l;store.set('lang',l);try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}trStatic();render()}
+
 let prof=store.get('prof',null), DATA={ev:[],pl:{},st:{},gen:''};
 const pad=n=>String(n).padStart(2,'0');
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())})();
 const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-function fdate(iso,long){const d=new Date(iso+'T12:00:00');const s=(long?JOURS[d.getDay()]+' ':'')+d.getDate()+(d.getDate()===1?'er':'')+' '+MOIS[d.getMonth()];return iso===today?"Aujourd'hui":(iso===addDays(today,1)?'Demain':s.charAt(0).toUpperCase()+s.slice(1))}
-function ftime(t){if(!t)return'';const [h,m]=t.split(':');return parseInt(h,10)+' h'+(m&&m!=='00'?' '+m:'')}
+function fdate(iso,long){const d=new Date(iso+'T12:00:00');if(iso===today)return {fr:"Aujourd'hui",en:'Today',nl:'Vandaag'}[L];if(iso===addDays(today,1))return {fr:'Demain',en:'Tomorrow',nl:'Morgen'}[L];const s=(long?WD[L][d.getDay()]+' ':'')+d.getDate()+(L==='fr'&&d.getDate()===1?'er':'')+' '+MO[L][d.getMonth()];return s.charAt(0).toUpperCase()+s.slice(1)}
+function ftime(t){if(!t)return'';const [h,m]=t.split(':');const H=parseInt(h,10);if(L==='en'){const hh=H%12||12;return hh+(m&&m!=='00'?':'+m:'')+(H<12?' am':' pm')}if(L==='nl')return H+'.'+(m||'00')+' u';return H+' h'+(m&&m!=='00'?' '+m:'')}
 function km(a,b){const x=(b[1]-a[1])*Math.cos((a[0]+b[0])*Math.PI/360),y=b[0]-a[0];return Math.hypot(x,y)*111.2}
 const COMM={annoeullin:'Annœullin',lille:'Lille',vda:"Villeneuve-d'Ascq",roubaix:'Roubaix',tourcoing:'Tourcoing',croix:'Croix',wattrelos:'Wattrelos',marcq:'Marcq-en-Barœul',lambersart:'Lambersart'};
 // event: {d,h,t,place,addr,com,lat,lng,price,free,kids,type,end,src,desc}
 function norm(r,pl){const p=pl[r[3]]||[];const lat=p[2],lng=p[3];const isOa=/^oa_/.test(r[3]);
- return {d:r[0],h:r[1],t:r[2],place:isOa?p[0]:'',addr:isOa?'':p[0],com:COMM[p[1]]||'',key:p[1]||'',lat,lng,price:r[4]||'',free:r[5]===1,kids:r[6]===1,type:r[7]||'spec',end:r[9]||'',src:r[12]||'',dist:(typeof lat==='number')?km(HOME,[lat,lng]):99,st:DATA.st[r[3]]||null}}
+ return {en:r[10]||'',nl:r[11]||'',d:r[0],h:r[1],t:r[2],place:isOa?p[0]:'',addr:isOa?'':p[0],com:COMM[p[1]]||'',key:p[1]||'',lat,lng,price:r[4]||'',free:r[5]===1,kids:r[6]===1,type:r[7]||'spec',end:r[9]||'',src:r[12]||'',dist:(typeof lat==='number')?km(HOME,[lat,lng]):99,st:DATA.st[r[3]]||null}}
 function active(e,from,to){const end=e.end||e.d;return end>=from&&e.d<=to}
 function matches(e){if(!prof)return true;if(prof.t&&prof.t.length&&!prof.t.includes(e.type))return false;if(prof.who==='fam'&&!e.kids&&e.type!=='expo'&&e.type!=='fete')return false;if(prof.bud==='free'&&!e.free&&!/gratuit|libre/i.test(e.price))return false;return true}
 function ics(e){const dt=e.d.replace(/-/g,'');const t=e.h?e.h.replace(':','')+'00':'';const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RoubaixInTheAir//FR','BEGIN:VEVENT','UID:'+dt+'-'+Math.random().toString(36).slice(2)+'@roubaixintheair','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',t?'DTSTART:'+dt+'T'+t:'DTSTART;VALUE=DATE:'+dt,'SUMMARY:'+e.t.replace(/[,;]/g,' '),'LOCATION:'+[e.place,e.addr,e.com].filter(Boolean).join(' ').replace(/[,;]/g,' '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='sortie.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 let EVS=[];
-function card(e,i,showDate){const when=(e.end&&e.end>e.d?(e.d<=today?"Jusqu'au "+fdate(e.end).toLowerCase():'Du '+fdate(e.d).toLowerCase()+' au '+fdate(e.end).toLowerCase()):(showDate?fdate(e.d,true)+(e.h?' · ':''):'')+ftime(e.h));
+function card(e,i,showDate){const UNTIL={fr:"Jusqu'au ",en:'Until ',nl:'Tot '}[L],FROM={fr:'Du ',en:'From ',nl:'Van '}[L],TO={fr:' au ',en:' to ',nl:' tot '}[L];const when=(e.end&&e.end>e.d?(e.d<=today?UNTIL+fdate(e.end).toLowerCase():FROM+fdate(e.d).toLowerCase()+TO+fdate(e.end).toLowerCase()):(showDate?fdate(e.d,true)+(e.h?' · ':''):'')+ftime(e.h));
  const where=[e.place||e.addr,e.com&&!(e.place||'').includes(e.com)?e.com:''].filter(Boolean).join(', ');
- const dist=e.key!==CFG.key&&e.dist<99?' · à '+Math.round(e.dist)+' km':'';
- const stn=e.st?' · 🚇 '+esc(e.st[0])+(e.st[2]?' ('+e.st[2]+' min à pied)':''):'';
+ const dist=e.key!==CFG.key&&e.dist<99?' · '+({fr:'à ',en:'',nl:'op '}[L])+Math.round(e.dist)+' km':'';
+ const stn=e.st?' · 🚇 '+esc(e.st[0])+(e.st[2]?' ('+e.st[2]+' '+({fr:'min à pied',en:'min walk',nl:'min lopen'}[L])+')':''):'';
  const map=typeof e.lat==='number'?`https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where||'Roubaix')}`;
- return `<div class="card"><div class="k">${esc(TYPES[e.type]||'Sortie')}${e.kids?'<span class="b">Enfants</span>':''}${(e.free||/gratuit/i.test(e.price))?'<span class="b f">Gratuit</span>':''}</div>
- <div class="n">${esc(e.t)}</div><div class="m">${esc(when)}${when?'<br>':''}📍 ${esc(where)}${esc(dist)}${stn}${e.price&&!/^gratuit$/i.test(e.price)?'<br>💶 '+esc(e.price):''}${e.desc?'<br>'+esc(e.desc):''}</div>
- <div class="acts"><a href="${map}" target="_blank" rel="noopener">🧭 Y aller</a><button type="button" data-ics="${i}">📅 Ajouter à mon agenda</button></div>
- ${e.src?`<div class="src">Source : ${esc(e.src.replace(/^OpenAgenda – /,'OpenAgenda · '))}</div>`:''}</div>`}
+ const ttl=(L==='en'&&e.en)||(L==='nl'&&e.nl)||e.t;
+ return `<div class="card"><div class="k">${esc(T(TYPES[e.type]||'Sortie'))}${e.kids?'<span class="b">'+T('Enfants')+'</span>':''}${(e.free||/gratuit/i.test(e.price))?'<span class="b f">'+T('Gratuit')+'</span>':''}</div>
+ <div class="n">${esc(ttl)}</div><div class="m">${esc(when)}${when?'<br>':''}📍 ${esc(where)}${esc(dist)}${stn}${e.price&&!/^gratuit$/i.test(e.price)?'<br>💶 '+esc(T(e.price)):''}${e.desc?'<br>'+esc(e.desc):''}</div>
+ <div class="acts"><a href="${map}" target="_blank" rel="noopener">${T('🧭 Y aller')}</a><button type="button" data-ics="${i}">${T('📅 Ajouter à mon agenda')}</button></div>
+ ${e.src?`<div class="src">${T('Source : ')}${esc(T(e.src).replace(/^OpenAgenda – /,'OpenAgenda · '))}</div>`:''}</div>`}
 const TORDER=['spec','fete','atel','expo','cine','sport'],TICON={spec:'🎭',fete:'🎉',atel:'✂️',expo:'🖼️',cine:'🎬',sport:'⚽'},TPL={spec:'Spectacles & concerts',fete:'Fêtes & marchés',atel:'Ateliers',expo:'Expositions',cine:'Cinéma',sport:'Sport'};
 function byType(list,showDate){const g={};list.forEach(e=>{(g[e.type]=g[e.type]||[]).push(e)});const ks=TORDER.filter(k=>g[k]);
  if(ks.length<2)return list.map(e=>card(e,EVS.indexOf(e),showDate)).join('');
- return ks.map(k=>`<details class="day"><summary>${TICON[k]} ${TPL[k]}<span class="c">${g[k].length}</span></summary><div class="in">${g[k].map(e=>card(e,EVS.indexOf(e),showDate)).join('')}</div></details>`).join('')}
+ return ks.map(k=>`<details class="day"><summary>${TICON[k]} ${T(TPL[k])}<span class="c">${g[k].length}</span></summary><div class="in">${g[k].map(e=>card(e,EVS.indexOf(e),showDate)).join('')}</div></details>`).join('')}
+const CNT=(n,k)=>({idees:{fr:n+' idées',en:n+' ideas',nl:n+' ideeën'},rdv:{fr:n+' rendez-vous',en:n+' events',nl:n+' activiteiten'},expo:{fr:n+' expo'+(n>1?'s':''),en:n+' exhibition'+(n>1?'s':''),nl:n+' tentoonstelling'+(n>1?'en':'')}})[k][L];
 function render(){
  const to14=addDays(today,14),to60=addDays(today,60),to10=addDays(today,10);
  const up=EVS.filter(e=>active(e,today,to60));
@@ -200,29 +271,29 @@ function render(){
  // Pour vous
  const pv=[...ann.filter(e=>active(e,today,to14)&&matches(e)),...near.filter(e=>active(e,today,addDays(today,7))&&matches(e)&&!(e.end&&e.end>e.d)).sort((a,b)=>a.d.localeCompare(b.d)||a.dist-b.dist)].slice(0,12);
  let html=byType(pv,true);
- if(!pv.length)html=`<div class="empty">Rien qui corresponde exactement à vos envies cette semaine. <a href="#" onclick="openProf();return false">Élargissez vos envies</a> ou jetez un œil à l'agenda complet.</div>`;
- $('pv').innerHTML=html;$('pvN').textContent=pv.length?pv.length+' idées':'0';
+ if(!pv.length)html=`<div class="empty">${{fr:"Rien qui corresponde exactement à vos envies cette semaine. <a href='#' onclick='openProf();return false'>Élargissez vos envies</a> ou jetez un œil à l'agenda complet.",en:"Nothing quite matches your interests this week. <a href='#' onclick='openProf();return false'>Widen your interests</a> or have a look at the full agenda.",nl:"Deze week past niets precies bij uw interesses. <a href='#' onclick='openProf();return false'>Verruim uw interesses</a> of bekijk de volledige agenda."}[L]}</div>`;
+ $('pv').innerHTML=html;$('pvN').textContent=CNT(pv.length,'idees');
  // Agenda de Roubaix, jour par jour
  const days={};ann.filter(e=>!(e.end&&e.end>e.d)).forEach(e=>{(days[e.d]=days[e.d]||[]).push(e)});
  const keys=Object.keys(days).sort();
- $('ag').innerHTML=keys.length?keys.map((d,j)=>`<details class="day"${j===0?' open':''}><summary>${esc(fdate(d,true))}<span class="c">${days[d].length}</span></summary><div class="in">${days[d].map(e=>card(e,EVS.indexOf(e),false)).join('')}</div></details>`).join('')+`<div class="empty" style="margin-top:12px">L'agenda de Roubaix se remplit grâce à vous : associations, écoles, commerçants, <a href="#proposer">proposez vos rendez-vous</a>, c'est gratuit.</div>`
-  :`<div class="empty">Pas encore de rendez-vous annoncé à Roubaix pour les prochaines semaines. <a href="#proposer">Proposez le vôtre</a> !</div>`;
- $('agN').textContent=ann.length+' rendez-vous';
+ $('ag').innerHTML=keys.length?keys.map((d,j)=>`<details class="day"${j===0?' open':''}><summary>${esc(fdate(d,true))}<span class="c">${days[d].length}</span></summary><div class="in">${days[d].map(e=>card(e,EVS.indexOf(e),false)).join('')}</div></details>`).join('')+`<div class="empty" style="margin-top:12px">${{fr:"L'agenda se remplit grâce à vous : associations, écoles, commerçants, <a href='#proposer'>proposez vos rendez-vous</a>, c'est gratuit.",en:"The agenda grows thanks to you: clubs, schools, shops, <a href='#proposer'>suggest your events</a>, it's free.",nl:"De agenda groeit dankzij u: verenigingen, scholen, winkeliers, <a href='#proposer'>stel uw activiteiten voor</a>, het is gratis."}[L]}</div>`
+  :`<div class="empty">${{fr:"Pas encore de rendez-vous annoncé pour les prochaines semaines. <a href='#proposer'>Proposez le vôtre</a> !",en:"No events announced yet for the coming weeks. <a href='#proposer'>Suggest yours</a>!",nl:"Nog geen activiteiten aangekondigd voor de komende weken. <a href='#proposer'>Stel de uwe voor</a>!"}[L]}</div>`;
+ $('agN').textContent=CNT(ann.length,'rdv');
  // Expos
  const ex=up.filter(e=>e.type==='expo'&&(e.key===CFG.key||e.dist<=NEAR_KM)&&active(e,today,addDays(today,30))).sort((a,b)=>a.dist-b.dist||a.d.localeCompare(b.d));
  const seen=new Set();const ex2=ex.filter(e=>{const k=e.t.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);
- $('ex').innerHTML=ex2.length?ex2.map(e=>card(e,EVS.indexOf(e),true)).join(''):'<div class="empty">Aucune exposition repérée en ce moment.</div>';$('exN').textContent=ex2.length+' expo'+(ex2.length>1?'s':'');
+ $('ex').innerHTML=ex2.length?ex2.map(e=>card(e,EVS.indexOf(e),true)).join(''):'<div class="empty">'+({fr:'Aucune exposition repérée en ce moment.',en:'No exhibitions spotted at the moment.',nl:'Momenteel geen tentoonstellingen gevonden.'}[L])+'</div>';$('exN').textContent=CNT(ex2.length,'expo');
  // Pas loin
  const pl=near.filter(e=>active(e,today,to10)&&['spec','fete','expo','cine'].includes(e.type)&&!(e.end&&e.end>e.d)).sort((a,b)=>a.d.localeCompare(b.d)||a.dist-b.dist);
  const pl2=[];const seen2=new Set();for(const e of pl){const k=e.t.toLowerCase();if(seen2.has(k))continue;seen2.add(k);pl2.push(e);if(pl2.length>=15)break}
- $('pl').innerHTML=pl2.length?byType(pl2,true):'<div class="empty">Rien de repéré pour l\'instant.</div>';$('plN').textContent=pl2.length+' idées';
+ $('pl').innerHTML=pl2.length?byType(pl2,true):'<div class="empty">'+({fr:'Rien de repéré pour l\'instant.',en:'Nothing spotted yet.',nl:'Nog niets gevonden.'}[L])+'</div>';$('plN').textContent=CNT(pl2.length,'idees');
  // profile tags
- $('profTags').innerHTML=prof?[...(prof.t&&prof.t.length?prof.t.map(t=>(ENV.find(x=>x[0]===t)||['',t])[1]):['Toutes les sorties']),prof.who==='fam'?'En famille':'',prof.bud==='free'?'Gratuit':''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join(''):'';
+ $('profTags').innerHTML=prof?[...(prof.t&&prof.t.length?prof.t.map(t=>(ENV.find(x=>x[0]===t)||['',t])[1]):['Toutes les sorties']),prof.who==='fam'?'En famille':'',prof.bud==='free'?'Gratuit':''].filter(Boolean).map(x=>`<span>${esc(T(x))}</span>`).join(''):'';
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ics]');if(b){ics(EVS[+b.dataset.ics])}});
 // questionnaire
 let draft={t:[],who:'fam',bud:'all'};
-function chips(id,list,isOn,on){$(id).innerHTML=list.map(([k,l])=>`<button type="button" data-k="${k}" class="${isOn(k)?'on':''}">${l}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;on(b.dataset.k);openProf(true)}}
+function chips(id,list,isOn,on){$(id).innerHTML=list.map(([k,l])=>`<button type="button" data-k="${k}" class="${isOn(k)?'on':''}">${T(l)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;on(b.dataset.k);openProf(true)}}
 function openProf(keep){if(!keep)draft=JSON.parse(JSON.stringify(prof||{t:[],who:'fam',bud:'all'}));
  chips('chT',ENV,k=>draft.t.includes(k),k=>{draft.t=draft.t.includes(k)?draft.t.filter(x=>x!==k):[...draft.t,k]});
  chips('chK',WHO,k=>draft.who===k,k=>{draft.who=k});chips('chF',BUD,k=>draft.bud===k,k=>{draft.bud=k});$('ov').classList.add('on')}
@@ -239,7 +310,7 @@ $('f_d').min=today;
 $('fp').onsubmit=e=>{e.preventDefault();const v=id=>$(id).value.trim();
  const lines=['Bonjour,','',"Je propose cet événement pour l'appli RoubaixInTheAir :",'','Événement : '+v('f_t'),'Date : '+v('f_d')+(v('f_h')?' à '+v('f_h'):'')+(v('f_e')?" (jusqu'au "+v('f_e')+')':''),'Lieu : '+v('f_l'),'Type : '+$('f_c').options[$('f_c').selectedIndex].text,'Prix : '+(v('f_p')||'non précisé'),'Enfants : '+($('f_k').checked?'oui':'non'),'','Description :',v('f_x')||'—','','Organisateur / contact : '+v('f_o'),'','Merci !'];
  location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('['+CFG.app+'] Proposition : '+v('f_t'))+'&body='+encodeURIComponent(lines.join('\n'));
- const t=$('toast');t.textContent='Votre messagerie s\'ouvre : il ne reste qu\'à envoyer.';t.style.display='block';setTimeout(()=>t.style.display='none',4500)};
+ const t=$('toast');t.textContent=T('Votre messagerie s\'ouvre : il ne reste qu\'à envoyer.');t.style.display='block';setTimeout(()=>t.style.display='none',4500)};
 // data
 async function load(){
  let j=null,aj=[];
@@ -247,7 +318,7 @@ async function load(){
  try{aj=await fetch('ajouts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[])}catch(e){}
  if(j){DATA={ev:j.events,pl:j.places,st:j.st||{},gen:j.generated};EVS=j.events.map(r=>norm(r,j.places))}
  (Array.isArray(aj)?aj:[]).forEach(a=>{if(!a||!a.d||!a.t)return;EVS.push({d:a.d,h:a.h||'',t:a.t,place:a.lieu||'',addr:'',com:a.commune||CFG.commune,key:a.key||CFG.key,lat:a.lat,lng:a.lng,price:a.prix||'',free:/gratuit/i.test(a.prix||''),kids:!!a.enfants,type:a.type||'spec',end:a.fin||'',src:a.source||'Proposé par un organisateur',desc:a.desc||'',dist:typeof a.lat==='number'?km(HOME,[a.lat,a.lng]):0,st:null})});
- if(DATA.gen){const g=new Date(DATA.gen);$('maj').textContent='Mis à jour le '+g.toLocaleDateString('fr-FR')+' à '+g.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.'}
+ if(DATA.gen){const g=new Date(DATA.gen);$('maj').textContent=({fr:'Mis à jour le ',en:'Updated ',nl:'Bijgewerkt op '}[L])+g.toLocaleDateString({fr:'fr-FR',en:'en-GB',nl:'nl-BE'}[L])+({fr:' à ',en:' at ',nl:' om '}[L])+g.toLocaleTimeString({fr:'fr-FR',en:'en-GB',nl:'nl-BE'}[L],{hour:'2-digit',minute:'2-digit'})+'.'}
  render();
 }
 document.getElementById('hallw').innerHTML=`<svg class="hall" viewBox="0 0 600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff">
@@ -261,6 +332,8 @@ ${[...Array(7)].map((_,i)=>`<rect x="${52+i*25}" y="136" width="12" height="52" 
 ${[...Array(7)].map((_,i)=>`<rect x="${382+i*25}" y="136" width="12" height="52" rx="6"/>`).join('')}
 ${[...Array(4)].map((_,i)=>`<rect x="${244+i*30}" y="110" width="22" height="70" rx="11"/>`).join('')}
 <circle cx="300" cy="42" r="12"/><rect x="284" y="186" width="32" height="20" rx="16"/></g></svg>`;
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+trStatic();
 load();
 if(!prof)setTimeout(()=>openProf(),400);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(e=>console.warn('sw',e)));
