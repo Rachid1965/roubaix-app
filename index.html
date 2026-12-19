@@ -13,6 +13,11 @@
 <meta name="apple-mobile-web-app-title" content="RoubaixInTheAir">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>/* Statistiques : une ligne par appli (nom tiré de l'adresse) et par mode (appli installée ou navigateur) ; installations comptées à part. Bloc identique dans toutes les applis. */
+(function(){var h=location.hostname.split('.')[0],k=h==='app'?'metropole':h,m='navigateur';
+try{if(navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(d){return matchMedia('(display-mode: '+d+')').matches}))m='appli'}catch(e){}
+window.goatcounter={path:function(){var e='';if(k==='metropole'){var q=new URLSearchParams(location.search);e='/'+(/accueil/.test(location.pathname)?'accueil':((q.get('m')||(q.has('c')?'lille':'guide')).replace(/[^a-z0-9-]/gi,'').slice(0,30)||'guide'))}return '/'+k+e+'/'+m},title:k+(m==='appli'?' : appli installée':' : navigateur')};
+addEventListener('appinstalled',function(){try{window.goatcounter.count({path:'installation-'+k,title:k+' : installation',event:true})}catch(e){}})})();</script>
 <script data-goatcounter="https://metropoleintheair.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 :root{--navy:#1c3a82;--navy2:#2a52a8;--gold:#f2c230;--gold2:#b3202b;--cream:#f8f6f1;--ink:#14244f;--muted:#5b6788;--card:#fff;--line:#e4e0d4}
