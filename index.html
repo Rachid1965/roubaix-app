@@ -39,6 +39,7 @@ header button{margin-left:auto;background:none;border:1px solid rgba(244,196,48,
 .hero .hallw svg{width:100%;height:100%}
 .hero h1{font-family:Gelasio,serif;font-weight:600;font-size:25px;line-height:1.25}
 .hero h1 em{color:var(--gold);font-style:italic}
+.cpt{text-align:center;font-size:14px;line-height:1.35;margin:12px 0 4px}.cpt b{font-family:Gelasio,Georgia,serif;font-size:27px;color:var(--gold)}.cpt span{opacity:.85;font-size:13px}.sheet .cpt b{color:var(--gold2)}
 .hero p{font-size:14px;opacity:.85;margin-top:8px}
 .prof{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
 .prof span{font-size:12px;border:1px solid rgba(244,196,48,.7);border-radius:14px;padding:3px 9px;color:var(--gold)}
@@ -111,6 +112,7 @@ footer a{color:var(--ink)}
 <div class="hero"><div class="hallw" id="hallw"></div><div class="langs"><button type="button" data-l="fr">🇫🇷 FR</button><button type="button" data-l="en">🇬🇧 EN</button><button type="button" data-l="nl">🇳🇱 NL</button><button type="button" data-l="de">🇩🇪 DE</button><button type="button" data-l="es">🇪🇸 ES</button></div>
  <h1>Dites-nous ce que vous <em>aimez</em>,<br>on vous dit où, quand et comment y aller.</h1>
  <p>Spectacles, expos, ateliers, fêtes, sorties en famille… à Roubaix et tout près.</p>
+ <div class="cpt" translate="no"></div>
  <div class="prof" id="profTags"></div>
  <div id="instBox" style="display:none"><button class="cta" id="instBtn" type="button" style="max-width:320px;margin:16px auto 0">📲 Installer l'appli sur mon téléphone</button><div class="rass">Gratuit · sans inscription · sans publicité · aucune autorisation demandée · se supprime d'un geste</div></div>
 </div>
@@ -146,6 +148,7 @@ footer a{color:var(--ink)}
 <div class="ov" id="ov"><div class="sheet">
  <h3>Qu'est-ce qui vous fait <em>sortir</em> ?</h3>
  <p>Choisissez vos envies : votre sélection « Pour vous » s'adapte. Vous pourrez changer à tout moment.</p>
+ <div class="cpt" translate="no"></div>
  <div class="chips" id="chT"></div>
  <div class="sub">Avec qui ?</div>
  <div class="chips" id="chK"></div>
@@ -322,9 +325,15 @@ function byType(list,showDate){const g={};list.forEach(e=>{(g[e.type]=g[e.type]|
  if(ks.length<2)return list.map(e=>card(e,EVS.indexOf(e),showDate)).join('');
  return ks.map(k=>`<details class="day"><summary>${TICON[k]} ${T(TPL[k])}<span class="c">${g[k].length}</span></summary><div class="in">${g[k].map(e=>card(e,EVS.indexOf(e),showDate)).join('')}</div></details>`).join('')}
 const CNT=(n,k)=>({idees:{fr:n+' idées',en:n+' ideas',nl:n+' ideeën',de:n+' Ideen',es:n+' ideas'},rdv:{fr:n+' rendez-vous',en:n+' events',nl:n+' activiteiten',de:n+' Termine',es:n+' eventos'},expo:{fr:n+' expo'+(n>1?'s':''),en:n+' exhibition'+(n>1?'s':''),nl:n+' tentoonstelling'+(n>1?'en':''),de:n+' Ausstellung'+(n>1?'en':''),es:n+' exposici'+(n>1?'ones':'ón')}})[k][L];
+// Compteur de rendez-vous (60 prochains jours), en haut de l'accueil et avant le choix des envies
+function cpt(l){const s=new Set(),h=new Set();l.forEach(e=>{const k=e.d+'|'+String(e.t).toLowerCase().replace(/[^a-z0-9à-ÿ]+/g,' ').trim();s.add(k);if(e.key===CFG.key)h.add(k)});
+ const F=n=>n.toLocaleString({fr:'fr-FR',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES'}[L],{useGrouping:'always'}),c=esc(CFG.commune);
+ const t={fr:['rendez-vous dans les 60 prochains jours','dont {n} '+esc(CFG.a)],en:['events in the next 60 days','including {n} in '+c],nl:['activiteiten in de komende 60 dagen','waarvan {n} in '+c],de:['Termine in den nächsten 60 Tagen','davon {n} in '+c],es:['eventos en los próximos 60 días','{n} de ellos en '+c]}[L];
+ document.querySelectorAll('.cpt').forEach(x=>{x.innerHTML=s.size?'<b>'+F(s.size)+'</b> '+t[0]+(h.size?'<br><span>'+t[1].replace('{n}',F(h.size))+'</span>':''):''})}
 function render(){
  const to14=addDays(today,14),to60=addDays(today,60),to10=addDays(today,10);
  const up=EVS.filter(e=>active(e,today,to60));
+ cpt(up.filter(e=>e.key===CFG.key||e.dist<=NEAR_KM));
  const ann=up.filter(e=>e.key===CFG.key).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
  const near=up.filter(e=>e.key!==CFG.key&&e.dist<=NEAR_KM);
  // Pour vous
