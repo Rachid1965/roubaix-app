@@ -390,7 +390,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
  btn.disabled=false;btn.textContent=bt;
  try{window.goatcounter&&window.goatcounter.count({path:'proposition-'+CFG.key+(ok?'':'-secours'),title:'Proposition d\'événement',event:true})}catch(err){}
  const t=$('toast');t.textContent=ok?M[1]:M[2];t.style.display='block';setTimeout(()=>t.style.display='none',6500);
- if(ok){$('fp').reset()}else{location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}};
+ if(ok){$('fp').reset();const d=$('proposer');if(d){d.open=false;d.scrollIntoView({block:'start',behavior:'smooth'})}}else{location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}};
 // data
 async function load(){
  let j=null,aj=[];
