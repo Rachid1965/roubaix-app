@@ -101,6 +101,8 @@ footer a{color:var(--ink)}
 .rass{font-size:12px;color:var(--gold);opacity:.95;margin-top:8px;line-height:1.4}
 .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-6px 0 12px}.langs button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:14px;padding:3px 10px;font:600 12px Inter,sans-serif;cursor:pointer}.langs button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:60;display:none}
+html.installee #instFoot,html.installee #instBox{display:none!important}
+@media (display-mode: standalone){#instFoot,#instBox{display:none!important}}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ footer a{color:var(--ink)}
  <div>Roubaix<b>InTheAir</b> · une appli de la famille <a href="https://app.metropoleintheair.com/">MetropoleInTheAir</a></div>
  <div id="maj"></div>
  <div>Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et propositions des habitants. Vérifiez les horaires avant de vous déplacer.</div>
- <div style="margin-top:8px"><a href="#" id="inst">Installer l'appli sur mon téléphone</a></div>
+ <div id="instFoot" style="margin-top:8px"><a href="#" id="inst">Installer l'appli sur mon téléphone</a></div><script>/* Appli installée : on masque les invitations à l'installer */try{if(navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(d){return matchMedia('(display-mode: '+d+')').matches})){document.documentElement.classList.add('installee')}}catch(e){}</script>
 </footer>
 <div class="ov" id="ov"><div class="sheet">
  <h3>Qu'est-ce qui vous fait <em>sortir</em> ?</h3>
