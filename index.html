@@ -103,6 +103,7 @@ footer a{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:60;display:none}
 html.installee #instFoot,html.installee #instBox{display:none!important}
 @media (display-mode: standalone){#instFoot,#instBox{display:none!important}}
+.qbox{display:flex;gap:8px;margin-top:12px}.qbox input{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid #d9ccad;border-radius:24px;background:#fff;color:var(--ink);min-width:0}.qbox button{border:none;background:transparent;font-size:18px;color:var(--muted);cursor:pointer;padding:0 6px}#q::-webkit-search-cancel-button{display:none}.qhint{font-size:13px;color:var(--muted);margin:8px 4px}
 </style>
 </head>
 <body>
@@ -120,6 +121,8 @@ html.installee #instFoot,html.installee #instBox{display:none!important}
 </div>
 
 <main>
+ <details class="sec" id="chercher" translate="no" open><summary><span class="ic">🔎</span><span class="h" id="qH">Chercher</span><span class="c" id="qN"></span></summary><div class="body"><div class="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer">✕</button></div><div class="qhint" id="qHint"></div><div id="qR"></div></div></details>
+
  <details class="sec" id="pour-vous" open><summary><span class="ic">💛</span><span class="h">Pour vous</span><span class="c" id="pvN"></span></summary><div class="body"><p class="intro">Selon vos envies, à Roubaix d'abord, puis à quelques stations de métro.</p><div id="pv"></div></div></details>
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda de Roubaix, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
  <details class="sec" id="expos"><summary><span class="ic">🖼️</span><span class="h">Expositions en cours</span><span class="c" id="exN"></span></summary><div class="body"><div id="ex"></div></div></details>
@@ -409,5 +412,27 @@ load();
 if(!prof)setTimeout(()=>openProf(),400);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(e=>console.warn('sw',e)));
 </script>
+<script>/* Recherche par mot clé : titre (5 langues), lieu, commune, prix, type ; sans accents ni majuscules ; 60 prochains jours, commune et rayon « Pas loin ». Bloc identique dans toutes les applis. */
+(function(){const N=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const TX={fr:['Chercher','Un mot : concert, loto, cinéma, enfants, gratuit, une salle, une commune…','Tapez au moins 2 lettres.','Aucun rendez-vous trouvé pour « {q} » dans les 60 prochains jours.','résultat','résultats','Effacer'],
+en:['Search','A word: concert, bingo, cinema, children, free, a venue, a town…','Type at least 2 letters.','No events found for “{q}” in the next 60 days.','result','results','Clear'],
+nl:['Zoeken','Een woord: concert, bingo, film, kinderen, gratis, een zaal, een gemeente…','Typ minstens 2 letters.','Geen activiteiten gevonden voor “{q}” in de komende 60 dagen.','resultaat','resultaten','Wissen'],
+de:['Suchen','Ein Wort: Konzert, Lotto, Kino, Kinder, gratis, ein Saal, ein Ort…','Mindestens 2 Buchstaben eingeben.','Keine Termine für „{q}“ in den nächsten 60 Tagen gefunden.','Ergebnis','Ergebnisse','Löschen'],
+es:['Buscar','Una palabra: concierto, bingo, cine, niños, gratis, una sala, un municipio…','Escriba al menos 2 letras.','Ningún evento encontrado para «{q}» en los próximos 60 días.','resultado','resultados','Borrar']};
+const ALIAS={gratuit:'gratuit free gratis kostenlos',enfants:'enfants children kinderen kinder ninos famille family'};
+function txt(e){const ty=(typeof TYPES!=='undefined'&&TYPES[e.type])||'';return N([e.t,e.en,e.nl,e.de,e.es,e.place,e.addr,e.com,e.price,e.desc,ty,T(ty),(e.free||/gratuit/i.test(e.price))?ALIAS.gratuit:'',e.kids?ALIAS.enfants:''].join(' '))}
+function run(){const x=TX[L]||TX.fr,qi=$('q');if(!qi)return;$('qH').textContent=x[0];qi.placeholder=x[1];$('qX').setAttribute('aria-label',x[6]);
+ const q=N(qi.value).trim();$('qX').style.visibility=q?'visible':'hidden';
+ if(q.length<2){$('qR').innerHTML='';$('qHint').textContent=q?x[2]:'';$('qN').textContent='';return}
+ const ws=q.split(/\s+/).filter(Boolean),to=addDays(today,60);
+ const seen=new Set(),r=EVS.filter(e=>active(e,today,to)&&(e.key===CFG.key||e.dist<=NEAR_KM)).filter(e=>{const s=txt(e);return ws.every(w=>s.includes(w))})
+  .sort((a,b)=>((a.end&&a.end>a.d&&a.d<today?today:a.d)+(a.h||'')).localeCompare((b.end&&b.end>b.d&&b.d<today?today:b.d)+(b.h||''))||(a.key===CFG.key?0:1)-(b.key===CFG.key?0:1)||a.dist-b.dist)
+  .filter(e=>{const k=e.d+'|'+N(e.t);if(seen.has(k))return false;seen.add(k);return true});
+ const sh=r.slice(0,40);$('qN').textContent=r.length+' '+(r.length>1?x[5]:x[4]);
+ $('qHint').textContent=r.length?'':x[3].replace('{q}',qi.value.trim());
+ $('qR').innerHTML=sh.map(e=>card(e,EVS.indexOf(e),true)).join('')}
+let tm;document.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='q'){clearTimeout(tm);tm=setTimeout(run,150)}});
+document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='qX'){$('q').value='';run();$('q').focus()}});
+const R=window.render;window.render=function(){R.apply(this,arguments);try{run()}catch(e){console.warn('recherche',e)}};try{run()}catch(e){}})();</script>
 </body>
 </html>
