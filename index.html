@@ -127,27 +127,11 @@ html.installee #instFoot,html.installee #instBox{display:none!important}
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda de Roubaix, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
  <details class="sec" id="expos"><summary><span class="ic">🖼️</span><span class="h">Expositions en cours</span><span class="c" id="exN"></span></summary><div class="body"><div id="ex"></div></div></details>
  <details class="sec" id="pas-loin"><summary><span class="ic">🚗</span><span class="h">Pas loin de Roubaix</span><span class="c" id="plN"></span></summary><div class="body"><p class="intro">Les temps forts des 10 prochains jours dans la métropole, du plus proche au plus loin.</p><div id="pl"></div></div></details>
- <details class="sec" id="proposer"><summary><span class="ic">✍️</span><span class="h">Proposer un événement</span><span class="c">gratuit</span></summary><div class="body">
-  <p class="intro">Association, commerçant, école, habitant : votre rendez-vous a sa place ici. Il est publié gratuitement, après vérification.</p>
-  <form id="fp" autocomplete="on">
-   <label for="f_t">Nom de l'événement *</label><input id="f_t" required maxlength="120" placeholder="Ex. : Loto de l'école, concert de l'harmonie…">
-   <div class="row"><div><label for="f_d">Date *</label><input id="f_d" type="date" required></div><div><label for="f_h">Heure</label><input id="f_h" type="time"></div></div>
-   <label for="f_e">Date de fin (si plusieurs jours)</label><input id="f_e" type="date">
-   <label for="f_l">Lieu et adresse *</label><input id="f_l" required maxlength="160" placeholder="Ex. : salle, rue …, Roubaix">
-   <label for="f_c">Type</label><select id="f_c"><option value="spec">Spectacle, concert</option><option value="fete">Fête, marché, brocante</option><option value="atel">Atelier, conférence</option><option value="expo">Exposition</option><option value="sport">Sport</option><option value="cine">Cinéma</option></select>
-   <label for="f_p">Prix</label><input id="f_p" maxlength="80" placeholder="Ex. : gratuit, 5 €, 3 € pour les enfants">
-   <label class="chk"><input id="f_k" type="checkbox"> Adapté aux enfants</label>
-   <label for="f_x">Description</label><textarea id="f_x" maxlength="800" placeholder="Quelques lignes pour donner envie : programme, réservation, contact…"></textarea>
-   <label for="f_o">Organisateur et contact *</label><input id="f_o" required maxlength="160" placeholder="Nom, e-mail ou téléphone (pour vérifier, non publié)">
-   <button class="cta" type="submit">Envoyer ma proposition</button>
-   <p class="note" id="fpNote" translate="no">Votre messagerie s'ouvre avec la proposition déjà rédigée : il ne reste qu'à l'envoyer. Nous la publions après vérification, en général sous 48 heures. Vous pouvez aussi écrire directement à <a href="mailto:contact@metropoleintheair.com">contact@metropoleintheair.com</a>.</p>
-  </form>
- </div></details>
 </main>
 <footer>
  <div>Roubaix<b>InTheAir</b> · une appli de la famille <a href="https://app.metropoleintheair.com/">MetropoleInTheAir</a></div>
  <div id="maj"></div>
- <div>Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et propositions des habitants. Vérifiez les horaires avant de vous déplacer.</div>
+ <div>Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et programmes des organisateurs. Vérifiez les horaires avant de vous déplacer.</div>
  <div id="instFoot" style="margin-top:8px"><a href="#" id="inst">Installer l'appli sur mon téléphone</a></div><script>/* Appli installée : on masque les invitations à l'installer */try{if(navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(d){return matchMedia('(display-mode: '+d+')').matches})){document.documentElement.classList.add('installee')}}catch(e){}</script>
 </footer>
 <div class="ov" id="ov"><div class="sheet">
@@ -214,7 +198,7 @@ function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
  "Quelques lignes pour donner envie : programme, réservation, contact…":["A few lines to make people want to come: programme, booking, contact…","Een paar regels om zin te geven: programma, reservering, contact…"],
  "Nom, e-mail ou téléphone (pour vérifier, non publié)":["Name, email or phone (for checking, not published)","Naam, e-mail of telefoon (ter controle, niet gepubliceerd)"],
  "· une appli de la famille":["· an app from the","· een app van de"],
- "Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et propositions des habitants. Vérifiez les horaires avant de vous déplacer.":["Data: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda and residents' suggestions. Check opening times before you go.","Gegevens: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda en voorstellen van bewoners. Controleer de tijden voor u vertrekt."],
+ "Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et programmes des organisateurs. Vérifiez les horaires avant de vous déplacer.":["Data: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda and organisers' programmes. Check opening times before you go.","Gegevens: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda en programma's van organisatoren. Controleer de tijden voor u vertrekt."],
  "Qu'est-ce qui vous fait":["What makes you","Waarvoor gaat u graag"],"sortir":["go out","uit"],
  "Choisissez vos envies : votre sélection « Pour vous » s'adapte. Vous pourrez changer à tout moment.":["Pick your interests: your “For you” selection adapts. You can change them at any time.","Kies uw interesses: uw selectie „Voor u” past zich aan. U kunt ze altijd wijzigen."],
  "Avec qui ?":["Who with?","Met wie?"],"Budget":["Budget","Budget"],"C'est parti !":["Let's go!","Daar gaan we!"],
@@ -266,7 +250,7 @@ function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
  "Quelques lignes pour donner envie : programme, réservation, contact…":["Ein paar Zeilen, die Lust machen: Programm, Reservierung, Kontakt…","Unas líneas para dar ganas: programa, reserva, contacto…"],
  "Nom, e-mail ou téléphone (pour vérifier, non publié)":["Name, E-Mail oder Telefon (zur Prüfung, nicht veröffentlicht)","Nombre, correo o teléfono (para comprobar, no se publica)"],
  "· une appli de la famille":["· eine App der Familie","· una app de la familia"],
- "Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et propositions des habitants. Vérifiez les horaires avant de vous déplacer.":["Daten: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda und Vorschläge der Einwohner. Prüfen Sie die Zeiten, bevor Sie losgehen.","Datos: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda y propuestas de los vecinos. Compruebe los horarios antes de ir."],
+ "Données : DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda et programmes des organisateurs. Vérifiez les horaires avant de vous déplacer.":["Daten: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda und Programme der Veranstalter. Prüfen Sie die Zeiten, bevor Sie losgehen.","Datos: DATAtourisme (Licence Ouverte Etalab 2.0), OpenAgenda y programas de los organizadores. Compruebe los horarios antes de ir."],
  "Qu'est-ce qui vous fait":["Wofür gehen Sie gern","¿Qué le hace"],"sortir":["aus","salir"],
  "Choisissez vos envies : votre sélection « Pour vous » s'adapte. Vous pourrez changer à tout moment.":["Wählen Sie Ihre Interessen: Ihre Auswahl „Für Sie“ passt sich an. Sie können sie jederzeit ändern.","Elija sus intereses: su selección «Para usted» se adapta. Puede cambiarlos en cualquier momento."],
  "Avec qui ?":["Mit wem?","¿Con quién?"],"Budget":["Budget","Presupuesto"],"C'est parti !":["Los geht's!","¡Vamos!"],
@@ -349,8 +333,8 @@ function render(){
  // Agenda de Roubaix, jour par jour
  const days={};ann.filter(e=>!(e.end&&e.end>e.d)).forEach(e=>{(days[e.d]=days[e.d]||[]).push(e)});
  const keys=Object.keys(days).sort();
- $('ag').innerHTML=keys.length?keys.map((d,j)=>`<details class="day"${j===0?' open':''}><summary>${esc(fdate(d,true))}<span class="c">${days[d].length}</span></summary><div class="in">${days[d].map(e=>card(e,EVS.indexOf(e),false)).join('')}</div></details>`).join('')+`<div class="empty" style="margin-top:12px">${{fr:"L'agenda se remplit grâce à vous : associations, écoles, commerçants, <a href='#proposer'>proposez vos rendez-vous</a>, c'est gratuit.",en:"The agenda grows thanks to you: clubs, schools, shops, <a href='#proposer'>suggest your events</a>, it's free.",nl:"De agenda groeit dankzij u: verenigingen, scholen, winkeliers, <a href='#proposer'>stel uw activiteiten voor</a>, het is gratis.",de:"Der Kalender wächst dank Ihnen: Vereine, Schulen, Geschäfte, <a href='#proposer'>schlagen Sie Ihre Termine vor</a>, es ist kostenlos.",es:"La agenda crece gracias a usted: asociaciones, escuelas, comercios, <a href='#proposer'>proponga sus eventos</a>, es gratis."}[L]}</div>`
-  :`<div class="empty">${{fr:"Pas encore de rendez-vous annoncé pour les prochaines semaines. <a href='#proposer'>Proposez le vôtre</a> !",en:"No events announced yet for the coming weeks. <a href='#proposer'>Suggest yours</a>!",nl:"Nog geen activiteiten aangekondigd voor de komende weken. <a href='#proposer'>Stel de uwe voor</a>!",de:"Für die kommenden Wochen sind noch keine Termine angekündigt. <a href='#proposer'>Schlagen Sie Ihren vor</a>!",es:"Aún no hay eventos anunciados para las próximas semanas. <a href='#proposer'>¡Proponga el suyo</a>!"}[L]}</div>`;
+ $('ag').innerHTML=keys.length?keys.map((d,j)=>`<details class="day"${j===0?' open':''}><summary>${esc(fdate(d,true))}<span class="c">${days[d].length}</span></summary><div class="in">${days[d].map(e=>card(e,EVS.indexOf(e),false)).join('')}</div></details>`).join('')
+  :`<div class="empty">${{fr:"Pas encore de rendez-vous annoncé pour les prochaines semaines.",en:"No events announced yet for the coming weeks.",nl:"Nog geen activiteiten aangekondigd voor de komende weken.",de:"Für die kommenden Wochen sind noch keine Termine angekündigt.",es:"Aún no hay eventos anunciados para las próximas semanas."}[L]}</div>`;
  $('agN').textContent=CNT(ann.length,'rdv');
  // Expos
  const ex=up.filter(e=>e.type==='expo'&&(e.key===CFG.key||e.dist<=NEAR_KM)&&active(e,today,addDays(today,30))).sort((a,b)=>a.dist-b.dist||a.d.localeCompare(b.d));
@@ -378,19 +362,6 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._bip
 window.addEventListener('appinstalled',()=>{$('instBox').style.display='none';window._bip=null});
 if(!matchMedia('(display-mode: standalone)').matches&&/iphone|ipad/i.test(navigator.userAgent))$('instBox').style.display='block';
 $('instBtn').onclick=async()=>{if(window._bip){window._bip.prompt();try{await window._bip.userChoice}catch(e){}window._bip=null;$('instBox').style.display='none'}else $('ovI').classList.add('on')};
-// proposer
-$('f_d').min=today;
-$('fp').onsubmit=async e=>{e.preventDefault();const v=id=>$(id).value.trim();
- const lines=['Bonjour,','',"Je propose cet événement pour l'appli RoubaixInTheAir :",'','Événement : '+v('f_t'),'Date : '+v('f_d')+(v('f_h')?' à '+v('f_h'):'')+(v('f_e')?" (jusqu'au "+v('f_e')+')':''),'Lieu : '+v('f_l'),'Type : '+$('f_c').options[$('f_c').selectedIndex].text,'Prix : '+(v('f_p')||'non précisé'),'Enfants : '+($('f_k').checked?'oui':'non'),'','Description :',v('f_x')||'—','','Organisateur / contact : '+v('f_o'),'','Merci !'];
- const subj='['+CFG.app+'] Proposition : '+v('f_t'),body=lines.join('\n'),btn=$('fp').querySelector('button[type=submit]'),bt=btn.textContent;
- const PM={fr:['Envoi en cours…','Merci ! Votre proposition est bien envoyée. Nous la publions après vérification, en général sous 48 heures.',"L'envoi direct n'a pas marché : votre messagerie s'ouvre avec la proposition déjà rédigée."],en:['Sending…','Thank you! Your suggestion has been sent. We publish it after checking, usually within 48 hours.',"Direct sending failed: your email app opens with the suggestion ready."],nl:['Bezig met verzenden…','Bedankt! Uw voorstel is verzonden. We publiceren het na controle, meestal binnen 48 uur.','Rechtstreeks verzenden is mislukt: uw e-mailprogramma opent met het voorstel klaar.'],de:['Wird gesendet…','Danke! Ihr Vorschlag wurde gesendet. Wir veröffentlichen ihn nach Prüfung, meist innerhalb von 48 Stunden.','Direktes Senden fehlgeschlagen: Ihr E-Mail-Programm öffnet sich mit dem fertigen Vorschlag.'],es:['Enviando…','¡Gracias! Su propuesta se ha enviado. La publicamos tras verificarla, normalmente en 48 horas.','El envío directo ha fallado: su correo se abre con la propuesta ya redactada.']}[L]||null;
- const M=PM||['Envoi en cours…','Merci ! Votre proposition est bien envoyée.',"Votre messagerie s'ouvre."];btn.disabled=true;btn.textContent=M[0];let ok=false;
- /* Envoi direct vers la boîte contact@ par Web3Forms (clé publique d'envoi, ne sert qu'à écrire à cette boîte) ; secours : messagerie de la personne. */
- try{const ct=new AbortController();const to=setTimeout(()=>ct.abort(),15000);const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ct.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'09d4d30a-9031-46b8-bd32-2218b05c0e62',subject:subj,from_name:CFG.app,message:body,appli:CFG.app,langue:L,botcheck:''})});clearTimeout(to);const j=await r.json();ok=!!(j&&j.success)}catch(err){}
- btn.disabled=false;btn.textContent=bt;
- try{window.goatcounter&&window.goatcounter.count({path:'proposition-'+CFG.key+(ok?'':'-secours'),title:'Proposition d\'événement',event:true})}catch(err){}
- const t=$('toast');t.textContent=ok?M[1]:M[2];t.style.display='block';setTimeout(()=>t.style.display='none',6500);
- if(ok){$('fp').reset();const d=$('proposer');if(d){d.open=false;d.scrollIntoView({block:'start',behavior:'smooth'})}}else{location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}};
 // data
 async function load(){
  let j=null,aj=[];
@@ -444,7 +415,6 @@ function run(){const x=TX[L]||TX.fr,qi=$('q');if(!qi)return;$('qH').textContent=
 let tm;document.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='q'){clearTimeout(tm);tm=setTimeout(run,150)}});
 document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='qX'){$('q').value='';run();$('q').focus()}});
 const R=window.render;window.render=function(){R.apply(this,arguments);try{run()}catch(e){console.warn('recherche',e)}};try{run()}catch(e){}})();</script>
-<script>/* Note sous « Proposer » (5 langues) */(function(){const N={"fr": "Votre proposition nous est envoyée directement, sans ouvrir votre messagerie. Nous la publions après vérification, en général sous 48 heures. Vous pouvez aussi écrire à contact@metropoleintheair.com.", "en": "Your suggestion is sent to us directly, without opening your email app. We publish it after checking, usually within 48 hours. You can also write to contact@metropoleintheair.com.", "nl": "Uw voorstel wordt rechtstreeks naar ons verzonden, zonder uw e-mailprogramma te openen. We publiceren het na controle, meestal binnen 48 uur. U kunt ook schrijven naar contact@metropoleintheair.com.", "de": "Ihr Vorschlag wird direkt an uns gesendet, ohne Ihr E-Mail-Programm zu öffnen. Wir veröffentlichen ihn nach Prüfung, meist innerhalb von 48 Stunden. Sie können auch an contact@metropoleintheair.com schreiben.", "es": "Su propuesta nos llega directamente, sin abrir su correo. La publicamos tras verificarla, normalmente en 48 horas. También puede escribir a contact@metropoleintheair.com."};const n=document.getElementById('fpNote');if(!n)return;const f=()=>{n.textContent=N[L]||N.fr};const R=window.render;window.render=function(){R.apply(this,arguments);try{f()}catch(e){}};f()})();</script>
 <script src="recherche.js" defer></script>
 <!-- PARTAGE : bouton « Partagez l'appli » sous les langues (20/12/2026, à garder dans toutes les applis) -->
 <style>#itaShr{display:block;margin:-4px auto 12px;font:600 13px/1.2 Inter,system-ui,sans-serif;color:var(--ink,#0b1d3a);background:var(--gold,#e9c46a);border:0;border-radius:16px;padding:6px 14px;min-height:32px;cursor:pointer}#itaShr:focus-visible{outline:3px solid #fff;outline-offset:2px}</style>
