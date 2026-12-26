@@ -1,21 +1,21 @@
-/* RoubaixInTheAir – « À la une » : carte qui apparaît puis se retire toute seule (9 s) : 3 fois au plus par appareil, à des jours
-   différents, et plus du tout après un appui sur Découvrir, Y aller ou ✕.
-   Reste ensuite un rappel discret en haut de l'accueil. Textes en 5 langues.
-   Suivi GoatCounter (événements) : une-anmt-vue, -decouvrir, -y-aller, -fermee, -rappel. Essai sans suivi : ?une */
+/* RoubaixInTheAir – « À la une » : carte qui apparaît puis se retire toute seule (15 s, pause si on la touche).
+   Elle revient 2 fois (3 affichages au plus par appareil, 45 s au moins entre deux). Un appui sur l'annonce en haut de l'accueil
+   la rouvre à volonté (30 s). ✕ = plus de carte ni d'annonce. Découvrir / Y aller = plus de retour automatique, l'annonce reste.
+   Suivi GoatCounter (événements) : une-anmt-vue, -decouvrir, -y-aller, -fermee, -rappel. Essai sans suivi ni mémoire : ?une */
 (function(){
-const ID='anmt-2026',FIN='2027-01-31',DUREE=9000,MAX=3,q=new URLSearchParams(location.search),essai=q.has('une');
+const ID='anmt-2026',FIN='2027-01-31',DUREE=15000,MAX=3,PAUSE=45000,q=new URLSearchParams(location.search),essai=q.has('une');
 const LIEN='https://archives-nationales-travail.culture.gouv.fr/Decouvrir/Expositions/In-situ/Des-balles-de-coton-aux-boites-d-archives-nouvelle-exposition-permanente?utm_source=roubaixintheair&utm_medium=appli&utm_campaign=a-la-une';
-const PLAN='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent("Archives nationales du monde du travail, Rond-point de l'Europe, 59100 Roubaix");
+const PLAN='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent("Archives nationales du monde du travail, Rond-point de l'Europe, 59100 Roubaix")+'&travelmode=transit';
 const X={
-fr:['À la une à Roubaix','Archives nationales du monde du travail','Des balles de coton aux boîtes d’archives','Nouvelle exposition permanente dans l’ancienne filature Motte-Bossut.','Gratuit','Lun. – ven., 9 h – 18 h','Métro Eurotéléport','Découvrir','Y aller','Fermer'],
-en:['In the spotlight in Roubaix','French National Archives of the World of Work','Des balles de coton aux boîtes d’archives','“From cotton bales to archive boxes”: new permanent exhibition in the former Motte-Bossut mill.','Free','Mon – Fri, 9 am – 6 pm','Eurotéléport metro','Find out more','Directions','Close'],
-nl:['In de kijker in Roubaix','Nationaal Archief van de Wereld van de Arbeid','Des balles de coton aux boîtes d’archives','‘Van katoenbalen tot archiefdozen’: nieuwe permanente tentoonstelling in de oude spinnerij Motte-Bossut.','Gratis','Ma – vr, 9 – 18 uur','Metro Eurotéléport','Ontdekken','Route','Sluiten'],
-de:['Im Rampenlicht in Roubaix','Nationalarchiv der Arbeitswelt','Des balles de coton aux boîtes d’archives','„Von Baumwollballen zu Archivkartons“: neue Dauerausstellung in der ehemaligen Spinnerei Motte-Bossut.','Kostenlos','Mo – Fr, 9 – 18 Uhr','Metro Eurotéléport','Mehr erfahren','Route','Schließen'],
-es:['En portada en Roubaix','Archivos Nacionales del Mundo del Trabajo','Des balles de coton aux boîtes d’archives','«De las balas de algodón a las cajas de archivo»: nueva exposición permanente en la antigua hilandería Motte-Bossut.','Gratis','Lun. – vie., 9 – 18 h','Metro Eurotéléport','Descubrir','Cómo llegar','Cerrar']};
+fr:['À la une à Roubaix','Archives nationales du monde du travail','Des balles de coton aux boîtes d’archives','Nouvelle exposition permanente dans l’ancienne filature Motte-Bossut.','Gratuit','Lun. – ven., 9 h – 18 h','Métro Eurotéléport','Découvrir','📍 Y aller en transports','Fermer','Voir l’annonce et l’itinéraire'],
+en:['In the spotlight in Roubaix','French National Archives of the World of Work','Des balles de coton aux boîtes d’archives','“From cotton bales to archive boxes”: new permanent exhibition in the former Motte-Bossut mill.','Free','Mon – Fri, 9 am – 6 pm','Eurotéléport metro','Find out more','📍 By public transport','Close','See details and directions'],
+nl:['In de kijker in Roubaix','Nationaal Archief van de Wereld van de Arbeid','Des balles de coton aux boîtes d’archives','‘Van katoenbalen tot archiefdozen’: nieuwe permanente tentoonstelling in de oude spinnerij Motte-Bossut.','Gratis','Ma – vr, 9 – 18 uur','Metro Eurotéléport','Ontdekken','📍 Met openbaar vervoer','Sluiten','Meer info en route'],
+de:['Im Rampenlicht in Roubaix','Nationalarchiv der Arbeitswelt','Des balles de coton aux boîtes d’archives','„Von Baumwollballen zu Archivkartons“: neue Dauerausstellung in der ehemaligen Spinnerei Motte-Bossut.','Kostenlos','Mo – Fr, 9 – 18 Uhr','Metro Eurotéléport','Mehr erfahren','📍 Mit Bus und Bahn','Schließen','Infos und Route ansehen'],
+es:['En portada en Roubaix','Archivos Nacionales del Mundo del Trabajo','Des balles de coton aux boîtes d’archives','«De las balas de algodón a las cajas de archivo»: nueva exposición permanente en la antigua hilandería Motte-Bossut.','Gratis','Lun. – vie., 9 – 18 h','Metro Eurotéléport','Descubrir','📍 En transporte público','Cerrar','Ver información y ruta']};
 const jour=new Date().toISOString().slice(0,10);if(!essai&&jour>FIN)return;
 const t=()=>X[(document.documentElement.lang||'fr').slice(0,2)]||X.fr;
 const suivi=(n,l)=>{if(essai)return;let k=0;const go=()=>{try{if(window.goatcounter&&window.goatcounter.count)return window.goatcounter.count({path:'une-anmt-'+n,title:'À la une ANMT : '+l,event:true})}catch(e){}if(k++<8)setTimeout(go,700)};go()};
-let mem={n:0,j:'',fini:0};try{const m=JSON.parse(localStorage.getItem('rbx_une')||'null');if(m&&m.id===ID)mem=m}catch(e){}
+let mem={n:0,fini:0,ferme:0};try{const m=JSON.parse(localStorage.getItem('rbx_une')||'null');if(!essai&&m&&m.id===ID)mem=m}catch(e){}
 const garde=()=>{if(essai)return;mem.id=ID;try{localStorage.setItem('rbx_une',JSON.stringify(mem))}catch(e){}};
 /* dessin original : une usine-château au crépuscule */
 const w=(x,y,n,m,dx,dy)=>{let s='';for(let i=0;i<n;i++)for(let j=0;j<m;j++)s+=`<rect x="${x+i*dx}" y="${y+j*dy}" width="4" height="8" rx="2"/>`;return s};
@@ -30,25 +30,25 @@ const css=document.createElement('style');css.textContent=`
 .une .o{font:600 13px Inter,sans-serif;color:var(--gold2)}.une h4{font:600 21px/1.22 Gelasio,Georgia,serif;margin:3px 0 6px}
 .une p{font-size:14px;line-height:1.42;color:#46527a;margin:0}
 .une .f{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 13px}.une .f span{font:500 12.5px Inter,sans-serif;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:4px 9px}.une .f span:first-child{background:var(--navy);border-color:var(--navy);color:var(--gold)}
-.une .b{display:flex;gap:8px}.une .b a{flex:1;text-align:center;text-decoration:none;font:600 14.5px Inter,sans-serif;border-radius:22px;padding:11px 8px;background:var(--gold);color:var(--ink)}.une .b a+a{background:#fff;border:1.5px solid var(--navy);color:var(--navy);padding:9.5px 8px}
+.une .b{display:flex;gap:8px}.une .b a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center;text-decoration:none;font:600 13.5px Inter,sans-serif;border-radius:22px;padding:11px 10px;background:var(--gold);color:var(--ink)}.une .b a+a{background:#fff;border:1.5px solid var(--navy);color:var(--navy);padding:9.5px 10px}
 .une .x{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(20,36,79,.72);color:#fff;font-size:16px;cursor:pointer}
-.une .tps{height:3px;background:var(--gold2);transform-origin:left;animation:uneT ${DUREE}ms linear forwards;animation-play-state:paused}.une.on .tps{animation-play-state:running}.une.stop .tps{animation-play-state:paused}
+.une .tps{height:3px;background:var(--gold2);transform-origin:left;animation:uneT var(--dur,${DUREE}ms) linear forwards;animation-play-state:paused}.une.on .tps{animation-play-state:running}.une.stop .tps{animation-play-state:paused}
 @keyframes uneT{to{transform:scaleX(0)}}
-.unel{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold2);border-radius:14px;margin:12px 0;padding:11px 13px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.38}.unel b{display:block;font:600 15.5px/1.25 Gelasio,Georgia,serif}
+.unel{width:100%;text-align:left;font-family:Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold2);border-radius:14px;margin:12px 0;padding:11px 13px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.38}.unel .go{display:block;font-weight:600;color:var(--gold2);margin-top:3px}.unel b{display:block;font:600 15.5px/1.25 Gelasio,Georgia,serif}
 @media(prefers-reduced-motion:reduce){.une{transition:opacity .2s;transform:translate(-50%,0)}}`;
 document.head.appendChild(css);
-let rap;const rappel=()=>{const m=document.querySelector('main');if(!m)return;const a=t();if(!rap){rap=document.createElement('a');rap.className='unel';rap.href=LIEN;rap.target='_blank';rap.rel='noopener';rap.setAttribute('translate','no');rap.addEventListener('click',()=>suivi('rappel','ligne de rappel'));m.prepend(rap)}rap.innerHTML=`<span style="font-size:22px" aria-hidden="true">🏭</span><span><b>${a[2]}</b>${a[1]} · ${a[4]} · ${a[5]}</span>`};
-rappel();new MutationObserver(rappel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-if(!essai&&(mem.fini||mem.n>=MAX||mem.j===jour))return;
-const montrer=()=>{const a=t(),d=document.createElement('section');d.className='une';d.setAttribute('role','status');d.setAttribute('translate','no');
+let rap;const rappel=()=>{const m=document.querySelector('main');if(!m||mem.ferme)return;const a=t();if(!rap){rap=document.createElement('button');rap.type='button';rap.className='unel';rap.setAttribute('translate','no');rap.addEventListener('click',()=>{suivi('rappel','annonce touchée');montrer(true)});m.prepend(rap)}rap.innerHTML=`<span style="font-size:22px" aria-hidden="true">🏭</span><span><b>${a[2]}</b>${a[1]} · ${a[4]} · ${a[5]}<span class="go">📍 ${a[10]} ›</span></span>`};
+const montrer=main=>{clearTimeout(tour);const v=document.querySelector('.une');if(v)v.remove();const a=t(),d=document.createElement('section');d.className='une';if(main)d.style.setProperty('--dur','30000ms');d.setAttribute('role','status');d.setAttribute('translate','no');
 d.innerHTML=`${DESSIN}<span class="k">${a[0]}</span><button class="x" type="button" aria-label="${a[9]}">✕</button><div class="tx"><div class="o">${a[1]}</div><h4>${a[2]}</h4><p>${a[3]}</p><div class="f"><span>${a[4]}</span><span>${a[5]}</span><span>${a[6]}</span></div><div class="b"><a href="${LIEN}" target="_blank" rel="noopener">${a[7]}</a><a href="${PLAN}" target="_blank" rel="noopener">${a[8]}</a></div></div><div class="tps"></div>`;
-document.body.appendChild(d);const fin=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),600)};
-d.querySelector('.x').onclick=()=>{mem.fini=1;garde();suivi('fermee','fermée avec la croix');fin()};
+document.body.appendChild(d);const fin=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),600);prevoir(PAUSE)};
+d.querySelector('.x').onclick=()=>{mem.fini=1;mem.ferme=1;garde();suivi('fermee','fermée avec la croix');fin();if(rap)rap.remove();rap=null};
 const[bd,by]=d.querySelectorAll('.b a');bd.addEventListener('click',()=>{mem.fini=1;garde();suivi('decouvrir','Découvrir')});by.addEventListener('click',()=>{mem.fini=1;garde();suivi('y-aller','Y aller')});d.querySelector('.tps').addEventListener('animationend',fin);
 ['pointerenter','touchstart','focusin'].forEach(e=>d.addEventListener(e,()=>d.classList.add('stop'),{passive:true}));['pointerleave','focusout'].forEach(e=>d.addEventListener(e,()=>d.classList.remove('stop')));
 requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
-mem.n++;mem.j=jour;garde();suivi('vue','carte affichée')};
-/* jamais par-dessus la fenêtre « Mes envies » de la première visite */
-const libre=()=>{if(document.querySelector('.ov.on')||document.hidden){setTimeout(libre,700)}else setTimeout(()=>document.querySelector('.ov.on')?libre():montrer(),900)};
-setTimeout(libre,900);
+if(!main){mem.n++;garde();suivi('vue','carte affichée')}};
+let tour;
+/* jamais par-dessus la fenêtre « Mes envies », ni quand l'appli est en arrière-plan */
+const prevoir=ms=>{clearTimeout(tour);if(mem.fini||mem.n>=MAX)return;tour=setTimeout(()=>{if(document.querySelector('.ov.on,.une')||document.hidden)prevoir(1500);else montrer()},ms)};
+rappel();new MutationObserver(rappel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+prevoir(1800);
 })();
