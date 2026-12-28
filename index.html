@@ -179,8 +179,8 @@ html.installee #instFoot,html.installee #instBox{display:none!important}
 <script src="config.js"></script>
 <script>
 if(!CFG.de)CFG.de=(/^[AEIOUÉÈYŒaeiouéèœ]/.test(CFG.commune)?"d'":'de ')+CFG.commune;if(!CFG.a)CFG.a='à '+CFG.commune;
-const HOME=CFG.home, NEAR_KM=CFG.near, TYPES={spec:'Spectacle',atel:'Atelier',expo:'Exposition',fete:'Fête',sport:'Sport',cine:'Cinéma'};
-const ENV=[['spec','🎭 Spectacles & concerts'],['expo','🖼️ Expos'],['atel','✂️ Ateliers'],['fete','🎉 Fêtes & marchés'],['cine','🎬 Cinéma'],['sport','⚽ Sport']];
+const HOME=CFG.home, NEAR_KM=CFG.near, TYPES={vie:'Vie municipale',spec:'Spectacle',atel:'Atelier',expo:'Exposition',fete:'Fête',sport:'Sport',cine:'Cinéma'};
+const ENV=[['vie','🏛️ Vie municipale'],['spec','🎭 Spectacles & concerts'],['expo','🖼️ Expos'],['atel','✂️ Ateliers'],['fete','🎉 Fêtes & marchés'],['cine','🎬 Cinéma'],['sport','⚽ Sport']];
 const WHO=[['fam','👨‍👩‍👧 En famille'],['adu','🧑‍🤝‍🧑 Entre adultes']], BUD=[['all','Tous les prix'],['free','Gratuit seulement']], EAT=[['eat','🍽️ Je veux aussi manger dehors']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -233,7 +233,7 @@ function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
  "(couleurs modifiées). Écusson : dessin d'après les armoiries de la commune.":["(colours modified). Coat of arms: drawing based on the town's heraldry.","(kleuren aangepast). Wapen: tekening naar het wapen van de gemeente."],
  "Spectacle":["Show","Voorstelling"],"Atelier":["Workshop","Workshop"],"Fête":["Fair","Feest"],"Sortie":["Outing","Uitje"],
  "🎭 Spectacles & concerts":["🎭 Shows & concerts","🎭 Voorstellingen & concerten"],"🖼️ Expos":["🖼️ Exhibitions","🖼️ Tentoonstellingen"],"✂️ Ateliers":["✂️ Workshops","✂️ Workshops"],
- "🎉 Fêtes & marchés":["🎉 Fairs & markets","🎉 Feesten & markten"],"🎬 Cinéma":["🎬 Cinema","🎬 Film"],"⚽ Sport":["⚽ Sport","⚽ Sport"],
+ "🎉 Fêtes & marchés":["🎉 Fairs & markets","🎉 Feesten & markten"],"🏛️ Vie municipale":["🏛️ Town hall & civic life","🏛️ Gemeentelijk leven"],"Vie municipale":["Town hall & civic life","Gemeentelijk leven"],"🎬 Cinéma":["🎬 Cinema","🎬 Film"],"⚽ Sport":["⚽ Sport","⚽ Sport"],
  "👨‍👩‍👧 En famille":["👨‍👩‍👧 With family","👨‍👩‍👧 Met het gezin"],"🧑‍🤝‍🧑 Entre adultes":["🧑‍🤝‍🧑 Adults only","🧑‍🤝‍🧑 Met volwassenen"],"Tous les prix":["Any price","Alle prijzen"],"Gratuit seulement":["Free only","Alleen gratis"],
  "Spectacles & concerts":["Shows & concerts","Voorstellingen & concerten"],"Fêtes & marchés":["Fairs & markets","Feesten & markten"],"Ateliers":["Workshops","Workshops"],"Expositions":["Exhibitions","Tentoonstellingen"],
  "Et pour manger ?":["And to eat?","En om te eten?"],"🍽️ Je veux aussi manger dehors":["🍽️ I also want to eat out","🍽️ Ik wil ook uit eten"],"Manger dehors":["Eating out","Uit eten"],"🍽️ À côté : ":["🍽️ Nearby: ","🍽️ In de buurt: "],
@@ -286,7 +286,7 @@ function mkDict(){const c=CFG.commune,de=CFG.de,a=CFG.a;const d={
  "(couleurs modifiées). Écusson : dessin d'après les armoiries de la commune.":["(Farben geändert). Wappen: Zeichnung nach dem Wappen der Gemeinde.","(colores modificados). Escudo: dibujo basado en las armas del municipio."],
  "Spectacle":["Aufführung","Espectáculo"],"Atelier":["Workshop","Taller"],"Fête":["Fest","Fiesta"],"Sortie":["Ausflug","Salida"],
  "🎭 Spectacles & concerts":["🎭 Aufführungen & Konzerte","🎭 Espectáculos y conciertos"],"🖼️ Expos":["🖼️ Ausstellungen","🖼️ Exposiciones"],"✂️ Ateliers":["✂️ Workshops","✂️ Talleres"],
- "🎉 Fêtes & marchés":["🎉 Feste & Märkte","🎉 Fiestas y mercados"],"🎬 Cinéma":["🎬 Kino","🎬 Cine"],"⚽ Sport":["⚽ Sport","⚽ Deporte"],
+ "🎉 Fêtes & marchés":["🎉 Feste & Märkte","🎉 Fiestas y mercados"],"🏛️ Vie municipale":["🏛️ Rathaus & Bürgerleben","🏛️ Vida municipal"],"Vie municipale":["Rathaus & Bürgerleben","Vida municipal"],"🎬 Cinéma":["🎬 Kino","🎬 Cine"],"⚽ Sport":["⚽ Sport","⚽ Deporte"],
  "👨‍👩‍👧 En famille":["👨‍👩‍👧 Mit der Familie","👨‍👩‍👧 En familia"],"🧑‍🤝‍🧑 Entre adultes":["🧑‍🤝‍🧑 Unter Erwachsenen","🧑‍🤝‍🧑 Entre adultos"],"Tous les prix":["Alle Preise","Todos los precios"],"Gratuit seulement":["Nur kostenlos","Solo gratis"],
  "Spectacles & concerts":["Aufführungen & Konzerte","Espectáculos y conciertos"],"Fêtes & marchés":["Feste & Märkte","Fiestas y mercados"],"Ateliers":["Workshops","Talleres"],"Expositions":["Ausstellungen","Exposiciones"],
  "Et pour manger ?":["Und zum Essen?","¿Y para comer?"],"🍽️ Je veux aussi manger dehors":["🍽️ Ich möchte auch essen gehen","🍽️ También quiero comer fuera"],"Manger dehors":["Essen gehen","Comer fuera"],"🍽️ À côté : ":["🍽️ In der Nähe: ","🍽️ Cerca: "],
@@ -340,7 +340,7 @@ function card(e,i,showDate){const UNTIL={fr:"Jusqu'au ",en:'Until ',nl:'Tot ',de
  <div class="acts"><a href="${map}" target="_blank" rel="noopener">${T('🧭 Y aller')}</a><button type="button" data-ics="${i}">${T('📅 Ajouter à mon agenda')}</button></div>
  ${window.__PV&&prof&&prof.eat?MG(e):''}
  ${e.src?`<div class="src">${T('Source : ')}${esc(T(e.src).replace(/^OpenAgenda – /,'OpenAgenda · '))}</div>`:''}</div>`}
-const TORDER=['spec','fete','atel','expo','cine','sport'],TICON={spec:'🎭',fete:'🎉',atel:'✂️',expo:'🖼️',cine:'🎬',sport:'⚽'},TPL={spec:'Spectacles & concerts',fete:'Fêtes & marchés',atel:'Ateliers',expo:'Expositions',cine:'Cinéma',sport:'Sport'};
+const TORDER=['vie','spec','fete','atel','expo','cine','sport'],TICON={vie:'🏛️',spec:'🎭',fete:'🎉',atel:'✂️',expo:'🖼️',cine:'🎬',sport:'⚽'},TPL={vie:'Vie municipale',spec:'Spectacles & concerts',fete:'Fêtes & marchés',atel:'Ateliers',expo:'Expositions',cine:'Cinéma',sport:'Sport'};
 function byType(list,showDate){const g={};list.forEach(e=>{(g[e.type]=g[e.type]||[]).push(e)});const ks=TORDER.filter(k=>g[k]);
  if(ks.length<2)return list.map(e=>card(e,EVS.indexOf(e),showDate)).join('');
  return ks.map(k=>`<details class="day"><summary>${TICON[k]} ${T(TPL[k])}<span class="c">${g[k].length}</span></summary><div class="in">${g[k].map(e=>card(e,EVS.indexOf(e),showDate)).join('')}</div></details>`).join('')}
@@ -410,9 +410,13 @@ async function load(){
  let j=null,aj=[];
  try{j=await fetch(CFG.data,{cache:'no-cache'}).then(r=>r.ok?r.json():null)}catch(e){}
  try{aj=await fetch('ajouts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[])}catch(e){}
- try{const ac=await fetch('https://app.metropoleintheair.com/data/ajouts/'+CFG.key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]);if(Array.isArray(ac)){aj=(Array.isArray(aj)?aj:[]).concat(ac)}}catch(e){}
+ try{const ac=await fetch('https://app.metropoleintheair.com/data/ajouts/'+(CFG.ajouts||CFG.key)+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]);if(Array.isArray(ac)){aj=(Array.isArray(aj)?aj:[]).concat(ac)}}catch(e){}
  if(j){DATA={ev:j.events,pl:j.places,st:j.st||{},gen:j.generated};EVS=j.events.map(r=>norm(r,j.places))}
- (Array.isArray(aj)?aj:[]).forEach(a=>{if(!a||!a.d||!a.t)return;EVS.push({d:a.d,h:a.h||'',t:a.t,en:a.en||'',nl:a.nl||'',de:a.de||'',es:a.es||'',place:a.lieu||'',addr:'',com:a.commune||CFG.commune,key:a.key||CFG.key,lat:a.lat,lng:a.lng,price:a.prix||'',free:/gratuit/i.test(a.prix||''),kids:!!a.enfants,type:a.type||'spec',end:a.fin||'',src:a.source||'Proposé par un organisateur',desc:a.desc||'',dist:typeof a.lat==='number'?km(HOME,[a.lat,a.lng]):0,st:null})});
+ const JRS={dimanche:0,lundi:1,mardi:2,mercredi:3,jeudi:4,vendredi:5,samedi:6},ISO=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ /* rendez-vous récurrents : "rec":"mardi" (ou ["mardi","samedi"]), de "d" jusqu'à "fin" (facultatif) : une ligne par jour, sur 9 semaines glissantes */
+ aj=(Array.isArray(aj)?aj:[]).flatMap(a=>{if(!a||!a.rec||!a.d)return[a];const js=[].concat(a.rec).map(x=>JRS[String(x).toLowerCase()]).filter(x=>x!=null);const t0=new Date();t0.setHours(0,0,0,0);const st=new Date(a.d+'T00:00:00');let c=st>t0?st:t0;const lim=new Date(t0);lim.setDate(lim.getDate()+63);const fin=a.fin?new Date(a.fin+'T00:00:00'):lim;const out=[];for(let x=new Date(c);x<=lim&&x<=fin;x.setDate(x.getDate()+1))if(js.includes(x.getDay()))out.push(Object.assign({},a,{d:ISO(x),fin:'',rec:null}));return out});
+ const NZ=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').slice(0,24),DEJA=new Set(EVS.map(e=>e.d+'|'+NZ(e.t)));
+ aj.forEach(a=>{if(!a||!a.d||!a.t)return;if(DEJA.has(a.d+'|'+NZ(a.t)))return;DEJA.add(a.d+'|'+NZ(a.t));EVS.push({d:a.d,h:a.h||'',t:a.t,en:a.en||'',nl:a.nl||'',de:a.de||'',es:a.es||'',place:a.lieu||'',addr:'',com:a.commune||CFG.commune,key:a.key||CFG.key,lat:a.lat,lng:a.lng,price:a.prix||'',free:/gratuit/i.test(a.prix||''),kids:!!a.enfants,type:a.type||'spec',end:a.fin||'',src:a.source||'Proposé par un organisateur',desc:a.desc||'',dist:typeof a.lat==='number'?km(HOME,[a.lat,a.lng]):0,st:null})});
  if(DATA.gen){const g=new Date(DATA.gen);$('maj').textContent=({fr:'Mis à jour le ',en:'Updated ',nl:'Bijgewerkt op ',de:'Aktualisiert am ',es:'Actualizado el '}[L])+g.toLocaleDateString({fr:'fr-FR',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES'}[L])+({fr:' à ',en:' at ',nl:' om ',de:' um ',es:' a las '}[L])+g.toLocaleTimeString({fr:'fr-FR',en:'en-GB',nl:'nl-BE',de:'de-DE',es:'es-ES'}[L],{hour:'2-digit',minute:'2-digit'})+'.'}
  render();
 }
