@@ -381,7 +381,7 @@ function drawZone(up){const b=document.getElementById('zone');if(!b)return;const
 function render(){
  const to14=addDays(today,14),to60=addDays(today,60),to10=addDays(today,10);
  const up=EVS.filter(e=>active(e,today,to60));
- cpt(up.filter(inZone));drawZone(up);
+ cpt(up.filter(inZone));window.__rbxJourN=up.filter(inZone).length;drawZone(up);
  const ann=up.filter(e=>e.key===CFG.key).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
  const near=up.filter(e=>e.key!==CFG.key&&inZone(e));
  // Pour vous
@@ -540,7 +540,7 @@ var n=0;function poser(){[].forEach.call(document.querySelectorAll('main>details
  var d=document.createElement('span');d.className='itaDp';d.setAttribute('aria-hidden','true');var t=(n++%6)*0.3;d.innerHTML='<span class="r" style="animation-delay:'+t+'s"></span><span class="d" style="animation-delay:'+t+'s">👆</span>';e.appendChild(d)})}
 poser();setInterval(poser,1500)})();</script>
 <script>/* 30/12/2026 (Christophe : en ligne) : Roubaix sur le module commun ; La nuit = Roubaix, Tourcoing, Croix, Wattrelos, puis toute la métropole */
-window.ITA_MOD={nuit:'lille',sortir:'roubaix',v:{fr:'Roubaix',en:'Roubaix',nl:'Roubaix',de:'Roubaix',es:'Roubaix'},filtre:function(){var o={fr:'Roubaix et alentours',en:'Roubaix and around',nl:'Roubaix en omgeving',de:'Roubaix und Umgebung',es:'Roubaix y alrededores'},l=(document.documentElement.lang||'fr').slice(0,2);return {lab:o[l]||o.fr,test:function(s){var Z=window.__rbxZR,N=window.__rbxZNZ;if(Z&&N&&Z.has(N(s.c)))return true;return /Roubaix|Tourcoing|Croix|Wattrelos|Wasquehal|Hem|Lannoy|Leers|Toufflers|Mouvaux/.test(String(s.c||'')+' '+String(s.l||''))}}}}</script><script src="https://app.metropoleintheair.com/data/apps/modele-nuit.js?v=9"></script>
+window.ITA_MOD={jourN:function(){return window.__rbxJourN},nuit:'lille',sortir:'roubaix',v:{fr:'Roubaix',en:'Roubaix',nl:'Roubaix',de:'Roubaix',es:'Roubaix'},filtre:function(){var o={fr:'Roubaix et alentours',en:'Roubaix and around',nl:'Roubaix en omgeving',de:'Roubaix und Umgebung',es:'Roubaix y alrededores'},l=(document.documentElement.lang||'fr').slice(0,2);return {lab:o[l]||o.fr,test:function(s){var Z=window.__rbxZR,N=window.__rbxZNZ;if(Z&&N&&Z.has(N(s.c)))return true;return /Roubaix|Tourcoing|Croix|Wattrelos|Wasquehal|Hem|Lannoy|Leers|Toufflers|Mouvaux/.test(String(s.c||'')+' '+String(s.l||''))}}}}</script><script src="https://app.metropoleintheair.com/data/apps/modele-nuit.js?v=10"></script>
 <script src="https://app.metropoleintheair.com/data/apps/amj.js?v=2"></script><script src="https://app.metropoleintheair.com/data/apps/ailleurs.js?v=1" defer></script>
 </body>
 </html>
