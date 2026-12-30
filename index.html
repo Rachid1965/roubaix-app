@@ -111,6 +111,7 @@ html.instDeja #instBox{display:none!important}
 @media (display-mode: standalone){#instFoot,#instBox{display:none!important}}
 .qbox{display:flex;gap:8px;margin-top:12px}.qbox input{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid #d9ccad;border-radius:24px;background:#fff;color:var(--ink);min-width:0}.qbox button{border:none;background:transparent;font-size:18px;color:var(--muted);cursor:pointer;padding:0 6px}#q::-webkit-search-cancel-button{display:none}#qN:empty{display:none}.qhint{font-size:13px;color:var(--muted);margin:8px 4px}
 .zn{font:600 12px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--navy2);margin:14px 2px 2px}
+.zone{margin:12px 12px 4px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:14px}.zone b{display:block;font-size:14px;margin-bottom:6px}.zone .zb{display:flex;flex-wrap:wrap;gap:6px}.zone button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 11px;font:600 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}.zone button.on{background:var(--navy);color:#fff;border-color:transparent}.zone button small{font-weight:500;opacity:.8;margin-left:4px}.zone p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="MetropoleInTheAir"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="RoubaixInTheAir"><meta property="og:description" content="Toutes les sorties de Roubaix et des alentours."><meta property="og:url" content="https://roubaix.metropoleintheair.com/"><meta property="og:image" content="https://roubaix.metropoleintheair.com/og.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RoubaixInTheAir"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://roubaix.metropoleintheair.com/og.png?v=1">
 </head>
@@ -129,7 +130,8 @@ html.instDeja #instBox{display:none!important}
 </div>
 
 <main>
- <details class="sec" id="chercher" translate="no" open><summary><span class="ic">🔎</span><span class="h" id="qH">Chercher</span><span class="c" id="qN"></span></summary><div class="body"><div class="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer">✕</button></div><div class="qhint" id="qHint"></div><div id="qR"></div></div></details>
+ <div id="zone" class="zone" role="group" aria-label="Où ?"></div>
+<details class="sec" id="chercher" translate="no" open><summary><span class="ic">🔎</span><span class="h" id="qH">Chercher</span><span class="c" id="qN"></span></summary><div class="body"><div class="qbox"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button type="button" id="qX" aria-label="Effacer">✕</button></div><div class="qhint" id="qHint"></div><div id="qR"></div></div></details>
 
  <details class="sec" id="pour-vous" open><summary><span class="ic">💛</span><span class="h">Pour vous</span><span class="c" id="pvN"></span></summary><div class="body"><p class="intro">Selon vos envies, à Roubaix d'abord, puis à quelques stations de métro.</p><div id="pv"></div></div></details>
  <details class="sec" id="agenda"><summary><span class="ic">📅</span><span class="h">Agenda de Roubaix, jour par jour</span><span class="c" id="agN"></span></summary><div class="body"><div id="ag"></div></div></details>
@@ -362,12 +364,26 @@ function AGD(keys,days){window.__AGD=days;if(!document.getElementById('agdCss'))
   return `<details class="day" data-m="${m}"><summary>📅 ${esc(lb.charAt(0).toUpperCase()+lb.slice(1))}<span class="c">${n}</span></summary><div class="in"><label class="jsel">${t[0]} <select onchange="AGM(this)"><option value="">${t[1]} · ${n}</option>${ds.map(d=>`<option value="${d}">${esc(fdate(d,true))} · ${days[d].length}</option>`).join('')}</select></label><div class="mres">${byType(ds.flatMap(d=>days[d]),true)}</div></div></details>`}).join('');
  return h}
 function AGM(s){const D=window.__AGD||{},m=s.closest('details').dataset.m,l=Object.keys(D).sort().filter(d=>d.slice(0,7)===m&&(!s.value||d===s.value)).flatMap(d=>D[d]);s.closest('.in').querySelector('.mres').innerHTML=byType(l,!s.value)}
+/* « Où ? » à 3 niveaux (30/12/2026, Christophe) : Roubaix › territoire roubaisien de la MEL (Roubaix, Croix, Hem, Lannoy, Leers, Lys-lez-Lannoy, Toufflers, Wasquehal, Wattrelos) + Tourcoing et Mouvaux › toute la métropole */
+const ZNZ=s=>String(s||'').toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[^a-z0-9]/g,'');
+const ZR=new Set(['Roubaix','Croix','Hem','Lannoy','Leers','Lys-lez-Lannoy','Toufflers','Wasquehal','Wattrelos','Tourcoing','Mouvaux'].map(ZNZ));window.__rbxZR=ZR;window.__rbxZNZ=ZNZ;
+let SCOPE=(()=>{try{return localStorage.getItem('rbx-zone')||'secteur'}catch(e){return 'secteur'}})();if(!['commune','secteur','mel'].includes(SCOPE))SCOPE='secteur';
+function inZone(e){if(e.key===CFG.key)return true;if(SCOPE==='commune')return false;if(SCOPE==='mel')return true;return ZR.has(ZNZ(e.com))}
+const ZTX={fr:['Où ?','Roubaix','Roubaix et alentours','Toute la métropole',['Seulement les rendez-vous de Roubaix.','Roubaix, Croix, Hem, Lannoy, Leers, Lys-lez-Lannoy, Toufflers, Wasquehal, Wattrelos, Tourcoing et Mouvaux.','Les 95 communes de la Métropole européenne de Lille, Lille comprise.']],
+ en:['Where?','Roubaix','Roubaix and around','Whole metropolis',['Only events in Roubaix.','Roubaix, Croix, Hem, Lannoy, Leers, Lys-lez-Lannoy, Toufflers, Wasquehal, Wattrelos, Tourcoing and Mouvaux.','The 95 towns of the Lille European Metropolis, Lille included.']],
+ nl:['Waar?','Roubaix','Roubaix en omgeving','Hele metropool',['Alleen activiteiten in Roubaix.','Roubaix, Croix, Hem, Lannoy, Leers, Lys-lez-Lannoy, Toufflers, Wasquehal, Wattrelos, Tourcoing en Mouvaux.','De 95 gemeenten van de Europese Metropool Rijsel, Rijsel inbegrepen.']],
+ de:['Wo?','Roubaix','Roubaix und Umgebung','Ganze Metropole',['Nur Termine in Roubaix.','Roubaix, Croix, Hem, Lannoy, Leers, Lys-lez-Lannoy, Toufflers, Wasquehal, Wattrelos, Tourcoing und Mouvaux.','Die 95 Gemeinden der Europäischen Metropole Lille, Lille inbegriffen.']],
+ es:['¿Dónde?','Roubaix','Roubaix y alrededores','Toda la metrópoli',['Solo citas en Roubaix.','Roubaix, Croix, Hem, Lannoy, Leers, Lys-lez-Lannoy, Toufflers, Wasquehal, Wattrelos, Tourcoing y Mouvaux.','Los 95 municipios de la Metrópoli Europea de Lille, Lille incluida.']]};
+function drawZone(up){const b=document.getElementById('zone');if(!b)return;const x=ZTX[L]||ZTX.fr,K=['commune','secteur','mel'],IC={commune:'📍',secteur:'🗺️',mel:'🌆'},sv=SCOPE;
+ const n=K.map(k=>{SCOPE=k;return up.filter(inZone).length});SCOPE=sv;
+ b.innerHTML='<b>'+x[0]+'</b><div class="zb">'+K.map((k,i)=>'<button type="button" data-z="'+k+'" class="'+(k===SCOPE?'on':'')+'" aria-pressed="'+(k===SCOPE)+'">'+IC[k]+' '+x[i+1]+'<small>'+n[i]+'</small></button>').join('')+'</div><p>'+x[4][K.indexOf(SCOPE)]+'</p>';
+ b.querySelectorAll('button[data-z]').forEach(e=>e.onclick=()=>{SCOPE=e.dataset.z;try{localStorage.setItem('rbx-zone',SCOPE)}catch(_){}render()})}
 function render(){
  const to14=addDays(today,14),to60=addDays(today,60),to10=addDays(today,10);
  const up=EVS.filter(e=>active(e,today,to60));
- cpt(up.filter(e=>e.key===CFG.key||e.dist<=NEAR_KM));
+ cpt(up.filter(inZone));drawZone(up);
  const ann=up.filter(e=>e.key===CFG.key).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
- const near=up.filter(e=>e.key!==CFG.key&&e.dist<=NEAR_KM);
+ const near=up.filter(e=>e.key!==CFG.key&&inZone(e));
  // Pour vous
  const pv=[...ann.filter(e=>active(e,today,to14)&&matches(e)),...near.filter(e=>active(e,today,addDays(today,7))&&matches(e)&&!(e.end&&e.end>e.d)).sort((a,b)=>a.d.localeCompare(b.d)||a.dist-b.dist)].slice(0,12);
  window.__PV=1;let html;try{html=byType(pv,true)}finally{window.__PV=0}
@@ -380,7 +396,7 @@ function render(){
   :`<div class="empty">${{fr:"Pas encore de rendez-vous annoncé pour les prochaines semaines.",en:"No events announced yet for the coming weeks.",nl:"Nog geen activiteiten aangekondigd voor de komende weken.",de:"Für die kommenden Wochen sind noch keine Termine angekündigt.",es:"Aún no hay eventos anunciados para las próximas semanas."}[L]}</div>`;
  $('agN').textContent=CNT(ann.length,'rdv');
  // Expos
- const ex=up.filter(e=>e.type==='expo'&&(e.key===CFG.key||e.dist<=NEAR_KM)&&active(e,today,addDays(today,30))).sort((a,b)=>a.dist-b.dist||a.d.localeCompare(b.d));
+ const ex=up.filter(e=>e.type==='expo'&&inZone(e)&&active(e,today,addDays(today,30))).sort((a,b)=>a.dist-b.dist||a.d.localeCompare(b.d));
  const seen=new Set();const ex2=ex.filter(e=>{const k=e.t.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);
  $('ex').innerHTML=ex2.length?ex2.map(e=>card(e,EVS.indexOf(e),true)).join(''):'<div class="empty">'+({fr:'Aucune exposition repérée en ce moment.',en:'No exhibitions spotted at the moment.',nl:'Momenteel geen tentoonstellingen gevonden.',de:'Derzeit keine Ausstellungen gefunden.',es:'Ninguna exposición localizada por ahora.'}[L])+'</div>';$('exN').textContent=CNT(ex2.length,'expo');
  // Pas loin
@@ -455,7 +471,7 @@ function run(){const x=TX[L]||TX.fr,qi=$('q');if(!qi)return;$('qH').textContent=
  const q=N(qi.value).trim();$('qX').style.visibility=q?'visible':'hidden';
  if(q.length<2){$('qR').innerHTML='';$('qHint').textContent=q?x[2]:'';$('qN').textContent='';return}
  const ws=q.split(/\s+/).filter(Boolean),to=addDays(today,60);
- const seen=new Set(),r=EVS.filter(e=>active(e,today,to)&&(e.key===CFG.key||e.dist<=NEAR_KM)).filter(e=>{const s=txt(e);return ws.every(w=>s.includes(w))})
+ const seen=new Set(),r=EVS.filter(e=>active(e,today,to)&&inZone(e)).filter(e=>{const s=txt(e);return ws.every(w=>s.includes(w))})
   .sort((a,b)=>((a.end&&a.end>a.d&&a.d<today?today:a.d)+(a.h||'')).localeCompare((b.end&&b.end>b.d&&b.d<today?today:b.d)+(b.h||''))||(a.key===CFG.key?0:1)-(b.key===CFG.key?0:1)||a.dist-b.dist)
   .filter(e=>{const k=e.d+'|'+N(e.t);if(seen.has(k))return false;seen.add(k);return true});
  const sh=r.slice(0,40);$('qN').textContent=r.length+' '+(r.length>1?x[5]:x[4]);
@@ -524,7 +540,7 @@ var n=0;function poser(){[].forEach.call(document.querySelectorAll('main>details
  var d=document.createElement('span');d.className='itaDp';d.setAttribute('aria-hidden','true');var t=(n++%6)*0.3;d.innerHTML='<span class="r" style="animation-delay:'+t+'s"></span><span class="d" style="animation-delay:'+t+'s">👆</span>';e.appendChild(d)})}
 poser();setInterval(poser,1500)})();</script>
 <script>/* 30/12/2026 (Christophe : en ligne) : Roubaix sur le module commun ; La nuit = Roubaix, Tourcoing, Croix, Wattrelos, puis toute la métropole */
-window.ITA_MOD={nuit:'lille',sortir:'roubaix',v:{fr:'Roubaix',en:'Roubaix',nl:'Roubaix',de:'Roubaix',es:'Roubaix'},filtre:function(){var o={fr:'Roubaix et alentours',en:'Roubaix and around',nl:'Roubaix en omgeving',de:'Roubaix und Umgebung',es:'Roubaix y alrededores'},l=(document.documentElement.lang||'fr').slice(0,2);return {lab:o[l]||o.fr,test:function(s){return /Roubaix|Tourcoing|Croix|Wattrelos/.test(String(s.c||'')+' '+String(s.l||''))}}}}</script><script src="https://app.metropoleintheair.com/data/apps/modele-nuit.js?v=9"></script>
+window.ITA_MOD={nuit:'lille',sortir:'roubaix',v:{fr:'Roubaix',en:'Roubaix',nl:'Roubaix',de:'Roubaix',es:'Roubaix'},filtre:function(){var o={fr:'Roubaix et alentours',en:'Roubaix and around',nl:'Roubaix en omgeving',de:'Roubaix und Umgebung',es:'Roubaix y alrededores'},l=(document.documentElement.lang||'fr').slice(0,2);return {lab:o[l]||o.fr,test:function(s){var Z=window.__rbxZR,N=window.__rbxZNZ;if(Z&&N&&Z.has(N(s.c)))return true;return /Roubaix|Tourcoing|Croix|Wattrelos|Wasquehal|Hem|Lannoy|Leers|Toufflers|Mouvaux/.test(String(s.c||'')+' '+String(s.l||''))}}}}</script><script src="https://app.metropoleintheair.com/data/apps/modele-nuit.js?v=9"></script>
 <script src="https://app.metropoleintheair.com/data/apps/amj.js?v=2"></script><script src="https://app.metropoleintheair.com/data/apps/ailleurs.js?v=1" defer></script>
 </body>
 </html>
